@@ -14,9 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSNS();  // SNSリンク
 
     // ページ固有の処理
-    if (document.getElementById('news-list')) loadNewsData();
-    if (document.getElementById('news-detail')) initNewsDetail();
-    if (document.getElementById('news-all-list')) loadNewsList();
+    initNews();
 
     // タイムテーブル画像のクリック拡大（トップページ用）
     const timetableContainer = document.querySelector('.timetable-img-container');
@@ -358,166 +356,185 @@ function initGalleryTabs() {
     });
 }
 
-/**
- * 新着ニュースを読み込み・表示（トップページ用）
- */
-async function loadNewsData() {
-    const newsList = document.querySelector('#news-list');
-    if (!newsList) return;
+// ニュースの旧形式は date のみ。新規登録は publishedAt (+09:00) を使用。
+const newsSlug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+const newsUrl = slug => '/news/detail.html?' + new URLSearchParams({ slug });
+const japanDay = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
 
-    try {
-        const response = await fetch('../data/news.json');
-        if (!response.ok) {
-            const fallbackResponse = await fetch('./data/news.json');
-            if (!fallbackResponse.ok) throw new Error('News data not found');
-            const news = await fallbackResponse.json();
-            return processNews(newsList, news);
-        }
-        const news = await response.json();
-        return processNews(newsList, news);
-
-    } catch (error) {
-        console.warn('ニュースデータの読み込みに失敗しました:', error);
-        newsList.innerHTML = '<p class="text-center" style="padding: 1rem; color: #666;">ニュース情報を読み込み中...</p>';
-    }
-
-    function processNews(newsList, news) {
-        // ピン留め優先、その後日付降順でソート
-        const sortedNews = news.sort((a, b) => {
-            if (a.pinned && !b.pinned) return -1;
-            if (!a.pinned && b.pinned) return 1;
-            return new Date(b.date) - new Date(a.date);
-        });
-
-        // 表示件数は最大5件
-        const displayCount = 5;
-        const displayNews = sortedNews.slice(0, displayCount);
-
-        newsList.innerHTML = displayNews.map(item => `
-            <a href="/news/?slug=${item.slug}" class="news-item ${item.pinned ? 'pinned' : ''}">
-                <span class="news-date">${formatDate(item.date)}</span>
-                <span class="news-category cat-${item.category}">${getCategoryLabel(item.category)}</span>
-                <span class="news-item-title">${item.title}</span>
-            </a>
-        `).join('');
-    }
+function newsTime(value) {
+    if (typeof value !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?\+09:00$/.test(value)) return NaN;
+    const ms = Date.parse(value);
+    return Number.isFinite(ms) && japanDay(ms) === value.slice(0, 10) ? ms : NaN;
 }
 
-/**
- * ニュース詳細ページ
- */
-async function initNewsDetail() {
-    const detailContainer = document.querySelector('#news-detail');
-    if (!detailContainer) return;
+function prepareNews(rows) {
+    if (!Array.isArray(rows)) throw new TypeError('Invalid news data');
+    const counts = new Map();
+    for (const row of rows) counts.set(row?.slug, (counts.get(row?.slug) || 0) + 1);
+    const articles = [];
+    rows.forEach((row, index) => {
+        const reject = reason => console.warn('ニュース入力エラー', index + 1, reason);
+        if (!newsSlug(row?.slug) || counts.get(row.slug) !== 1) return reject('slug不正・重複');
+        if (typeof row.title !== 'string' || !row.title.trim()) return reject('タイトル未設定');
+        const legacy = !Object.hasOwn(row, 'publishedAt');
+        const published = newsTime(legacy && typeof row.date === 'string'
+            ? row.date + 'T00:00:00+09:00' : row.publishedAt);
+        if (!Number.isFinite(published) || (row.date !== undefined && row.date !== japanDay(published))) {
+            return reject('公開日不正');
+        }
+        const start = row.pinStartAt === undefined ? published : newsTime(row.pinStartAt);
+        const end = legacy && row.pinEndAt === undefined ? Infinity : newsTime(row.pinEndAt);
+        let eligible = row.pinned === true;
+        if (eligible && !(start < end && published < end)) {
+            reject('固定期間不正・終了未設定');
+            eligible = false;
+        }
+        articles.push({ ...row, published, start, end, eligible });
+    });
+    return articles.sort((a, b) => b.published - a.published);
+}
 
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('slug');
+function selectNews(articles, now) {
+    const all = articles.filter(item => item.published <= now);
+    const pins = all.filter(item => item.eligible && item.start <= now && now < item.end).slice(0, 2);
+    const top = [...pins, ...all.filter(item => !pins.includes(item))].slice(0, 5);
+    return { all, pins, top };
+}
 
-    if (!slug) {
-        detailContainer.innerHTML = '<p>ニュースが見つかりません。</p>';
+function newsElement(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+function newsMeta(item) {
+    const category = ['event', 'ticket', 'shop', 'info'].includes(item.category) ? item.category : 'info';
+    const date = japanDay(item.published);
+    const time = newsElement('time', 'news-date', date.replaceAll('-', '.'));
+    time.dateTime = date;
+    return [time, newsElement('span', 'news-category cat-' + category, getCategoryLabel(category))];
+}
+
+function newsLink(item, fixed) {
+    const link = newsElement('a', fixed ? 'news-item pinned' : 'news-item');
+    link.href = newsUrl(item.slug);
+    link.append(...newsMeta(item), newsElement('span', 'news-item-title', item.title));
+    return link;
+}
+
+// 元のノードや属性を移植せず、記事に必要な要素だけを作り直す。
+function newsBody(content) {
+    const body = newsElement('div', 'news-detail-body');
+    const template = document.createElement('template');
+    template.innerHTML = typeof content === 'string' ? content : '';
+    function copy(parent, target, depth) {
+        if (depth > 32) return;
+        for (const node of parent.childNodes) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                target.append(node.data);
+                continue;
+            }
+            const tag = node.localName;
+            if (!['p', 'br', 'a', 'img', 'strong', 'em'].includes(tag)) continue;
+            const el = document.createElement(tag);
+            if (tag === 'a' || tag === 'img') {
+                const raw = node.getAttribute(tag === 'a' ? 'href' : 'src') || '';
+                let url;
+                try {
+                    if (/^(?:\/(?!\/)|https:\/\/)/i.test(raw) && !/[\\\s\u0000-\u001f]/.test(raw)) {
+                        url = new URL(raw, location.origin);
+                    }
+                } catch { /* 無効な参照は採用しない */ }
+                const local = url?.origin === location.origin;
+                if (tag === 'img') {
+                    if (!local || !/^\/(?:assets\/img|image)\/[\w./-]+\.(?:webp|png|jpe?g|gif)$/i.test(url.pathname)) continue;
+                    el.alt = node.getAttribute('alt') || '';
+                    el.src = url.href;
+                } else {
+                    if (!url || url.username || url.password || (!local && url.protocol !== 'https:')) {
+                        target.append(node.textContent);
+                        continue;
+                    }
+                    el.href = raw;
+                    if (node.getAttribute('target') === '_blank') {
+                        el.target = '_blank';
+                        el.rel = 'noopener noreferrer';
+                    }
+                }
+            }
+            copy(node, el, depth + 1);
+            target.append(el);
+        }
+    }
+    copy(template.content, body, 0);
+    if (!body.hasChildNodes()) body.textContent = '詳細情報は準備中です。';
+    return body;
+}
+
+function renderNewsDetail(container, item) {
+    if (!item) {
+        container.textContent = 'ニュースが見つかりません。';
+        return;
+    }
+    document.title = item.title + ' | ビア博いわき';
+    const crumb = document.getElementById('breadcrumb-title');
+    if (crumb) crumb.textContent = item.title;
+    const header = newsElement('header', 'news-detail-header');
+    const meta = newsElement('div', 'news-detail-meta');
+    meta.append(...newsMeta(item));
+    header.append(meta, newsElement('h1', 'news-detail-title', item.title));
+    container.replaceChildren(header, newsBody(item.content));
+}
+
+async function initNews() {
+    const container = document.querySelector('#news-list, #news-all-list, #news-detail');
+    if (!container) return;
+    const params = new URLSearchParams(location.search).getAll('slug');
+    const slug = params.length === 1 && newsSlug(params[0]) ? params[0] : '';
+    if (container.id === 'news-all-list' && params.length) {
+        location.replace(newsUrl(slug));
+        return;
+    }
+    const detail = container.id === 'news-detail';
+    if (detail && !slug) return renderNewsDetail(container, null);
+
+    let articles;
+    try {
+        const response = await fetch('/data/news.json');
+        if (!response.ok) throw new Error('News HTTP ' + response.status);
+        articles = prepareNews(await response.json());
+    } catch {
+        container.textContent = 'ニュースを読み込めませんでした。時間をおいて再度お試しください。';
         return;
     }
 
-    try {
-        const response = await fetch('../data/news.json');
-        if (!response.ok) {
-            const fallbackResponse = await fetch('./data/news.json');
-            if (!fallbackResponse.ok) throw new Error('News data not found');
-            const news = await fallbackResponse.json();
-            return processNewsDetail(detailContainer, news, slug);
+    let timer;
+    function refresh() {
+        clearTimeout(timer);
+        const now = Date.now();
+        const { all, pins, top } = selectNews(articles, now);
+        if (detail) {
+            renderNewsDetail(container, all.find(item => item.slug === slug));
+        } else {
+            const rows = container.id === 'news-list' ? top : all;
+            container.replaceChildren(...rows.map(item => newsLink(item, pins.includes(item))));
+            if (!rows.length) container.textContent = '現在、掲載中のニュースはありません。';
         }
-        const news = await response.json();
-        return processNewsDetail(detailContainer, news, slug);
-
-    } catch (error) {
-        console.error('ニュース詳細の読み込みに失敗しました:', error);
-        detailContainer.innerHTML = '<p>ニュースの読み込みに失敗しました。</p>';
-    }
-
-    function processNewsDetail(detailContainer, news, slug) {
-        const item = news.find(n => n.slug === slug);
-        if (!item) {
-            detailContainer.innerHTML = '<p>ニュースが見つかりません。</p>';
-            return;
+        let next = Infinity;
+        for (const item of articles) {
+            for (const time of [item.published, item.start, item.end]) {
+                if (time > now && time < next) next = time;
+            }
         }
-
-        document.title = `${item.title} | ビア博いわき`;
-
-        detailContainer.innerHTML = `
-            <article class="news-detail">
-                <header class="news-detail-header">
-                    <div class="news-detail-meta">
-                        <span class="news-date">${formatDate(item.date)}</span>
-                        <span class="news-category cat-${item.category}">${getCategoryLabel(item.category)}</span>
-                    </div>
-                    <h1 class="news-detail-title">${item.title}</h1>
-                </header>
-                <div class="news-detail-body">
-                    ${item.content || '<p>詳細情報は準備中です。</p>'}
-                </div>
-                <div style="margin-top: 2rem; text-align: center;">
-                    <a href="/news/" class="btn btn-secondary">← ニュース一覧へ戻る</a>
-                </div>
-            </article>
-        `;
+        if (Number.isFinite(next)) timer = setTimeout(refresh, Math.min(next - now, 2147483647));
     }
+    refresh();
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 }
 
-/**
- * ニュース一覧ページ
- */
-async function loadNewsList() {
-    const listContainer = document.querySelector('#news-all-list');
-    if (!listContainer) return;
-
-    try {
-        const response = await fetch('../data/news.json');
-        if (!response.ok) {
-            const fallbackResponse = await fetch('./data/news.json');
-            if (!fallbackResponse.ok) throw new Error('News data not found');
-            const news = await fallbackResponse.json();
-            return processNewsList(listContainer, news);
-        }
-        const news = await response.json();
-        return processNewsList(listContainer, news);
-
-    } catch (error) {
-        console.error('ニュース一覧の読み込みに失敗しました:', error);
-        listContainer.innerHTML = '<p>ニュースの読み込みに失敗しました。</p>';
-    }
-
-    function processNewsList(listContainer, news) {
-        const sortedNews = news.sort((a, b) => {
-            if (a.pinned && !b.pinned) return -1;
-            if (!a.pinned && b.pinned) return 1;
-            return new Date(b.date) - new Date(a.date);
-        });
-
-        listContainer.innerHTML = sortedNews.map(item => {
-            const isTarget = item.pinned === true;
-            const newsItemHtml = `
-                <a href="/news/?slug=${item.slug}" class="news-item ${item.pinned ? 'pinned' : ''}" ${isTarget ? 'style="border-bottom: none; padding-bottom: 0.5rem;"' : ''}>
-                    <span class="news-date">${formatDate(item.date)}</span>
-                    <span class="news-category cat-${item.category}">${getCategoryLabel(item.category)}</span>
-                    <span class="news-item-title">${item.title}</span>
-                </a>
-                ${isTarget ? `<div class="news-content-inline" style="padding: 0 var(--spacing-md) 1rem 110px; border-bottom: 1px solid var(--color-border);">${item.content}</div>` : ''}
-            `;
-            return isTarget ? `<div class="news-item-wrapper">${newsItemHtml}</div>` : newsItemHtml;
-        }).join('');
-    }
-}
-
-/**
- * 日付フォーマット
- */
-function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}.${m}.${d}`;
-}
 
 /**
  * カテゴリラベル
