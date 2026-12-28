@@ -355,3 +355,25 @@ h3.section-title::after {
     flex-wrap: wrap;
   }
 }
+
+/* トップの開催情報：各日の時刻には既存の改行を使い、長い日程と注記は枠内で折り返す。 */
+@media (max-width: 768px) {
+  .hero ~ .section .info-box .info-item:nth-child(-n+2) > .info-value {
+    white-space: normal;
+    word-break: normal;
+    line-break: strict;
+    text-wrap: balance;
+  }
+
+  .hero ~ .section .info-box .info-item:nth-child(2) > .info-value {
+    word-break: keep-all;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero ~ .section .info-box {
+    padding-inline: 1rem;
+  }
+}
+
+.info-box .serving-note { display: inline-block; white-space: nowrap; }
