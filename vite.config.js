@@ -6,13 +6,13 @@ export default defineConfig({
   plugins: [
     {
       name: 'copy-drinks',
-      closeBundle() {
-        const src = resolve(__dirname, 'dist/exhibitors/drinks.html');
-        const dest = resolve(__dirname, 'dist/drinks.html');
-        if (fs.existsSync(src)) {
-          fs.copyFileSync(src, dest);
-          console.log('Copied drinks.html to dist root');
+      apply: 'build',
+      writeBundle({ dir }, bundle) {
+        const source = 'exhibitors/drinks.html';
+        if (!dir || bundle[source]?.type !== 'asset') {
+          this.error('Missing output directory or generated exhibitors/drinks.html');
         }
+        fs.copyFileSync(resolve(dir, source), resolve(dir, 'drinks.html'));
       }
     }
   ],
@@ -22,27 +22,26 @@ export default defineConfig({
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        about: resolve(__dirname, 'about/index.html'),
-        outline: resolve(__dirname, 'about/outline.html'),
-        guide: resolve(__dirname, 'guide/index.html'),
-        faq: resolve(__dirname, 'guide/faq.html'),
-        ticket: resolve(__dirname, 'ticket/index.html'),
-        access: resolve(__dirname, 'access/index.html'),
-        parking: resolve(__dirname, 'access/parking.html'),
-        timetable: resolve(__dirname, 'timetable/index.html'),
-        exhibitors: resolve(__dirname, 'exhibitors.html'),
-        beers: resolve(__dirname, 'beers.html'),
-        foods: resolve(__dirname, 'foods.html'),
-        drinks: resolve(__dirname, 'exhibitors/drinks.html'),
-        'exhibitors/beers': resolve(__dirname, 'exhibitors/beers.html'),
-        'exhibitors/foods': resolve(__dirname, 'exhibitors/foods.html'),
-        'exhibitors/drinks': resolve(__dirname, 'exhibitors/drinks.html'),
-        'exhibitors/breweries': resolve(__dirname, 'exhibitors/breweries.html'),
-        shops: resolve(__dirname, 'shops.html'),
-        news: resolve(__dirname, 'news/index.html'),
-        newsDetail: resolve(__dirname, 'news/detail.html'),
-        contact: resolve(__dirname, 'contact/index.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        about: resolve(import.meta.dirname, 'about/index.html'),
+        outline: resolve(import.meta.dirname, 'about/outline.html'),
+        guide: resolve(import.meta.dirname, 'guide/index.html'),
+        faq: resolve(import.meta.dirname, 'guide/faq.html'),
+        ticket: resolve(import.meta.dirname, 'ticket/index.html'),
+        access: resolve(import.meta.dirname, 'access/index.html'),
+        parking: resolve(import.meta.dirname, 'access/parking.html'),
+        timetable: resolve(import.meta.dirname, 'timetable/index.html'),
+        exhibitors: resolve(import.meta.dirname, 'exhibitors.html'),
+        beers: resolve(import.meta.dirname, 'beers.html'),
+        foods: resolve(import.meta.dirname, 'foods.html'),
+        'exhibitors/beers': resolve(import.meta.dirname, 'exhibitors/beers.html'),
+        'exhibitors/foods': resolve(import.meta.dirname, 'exhibitors/foods.html'),
+        'exhibitors/drinks': resolve(import.meta.dirname, 'exhibitors/drinks.html'),
+        'exhibitors/breweries': resolve(import.meta.dirname, 'exhibitors/breweries.html'),
+        shops: resolve(import.meta.dirname, 'shops.html'),
+        news: resolve(import.meta.dirname, 'news/index.html'),
+        newsDetail: resolve(import.meta.dirname, 'news/detail.html'),
+        contact: resolve(import.meta.dirname, 'contact/index.html'),
       }
     }
   },
