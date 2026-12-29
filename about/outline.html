@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ビア博いわきの開催概要。日時、会場、入場料などをご確認いただけます。">
-    <title>開催概要 | ビア博いわき</title>
+    <meta name="description" content="@@event.compact@@の開催概要。日時、会場、入場料などをご確認いただけます。">
+    <title>開催概要 | @@event.name@@</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -13,6 +13,7 @@
         rel="stylesheet">
   <script type="module" src="/src/js/main.js"></script>
   <link rel="stylesheet" href="/src/css/style.css">
+    <meta name="event-contact" content="@@event.contact@@">
 </head>
 
 <body>
@@ -27,7 +28,7 @@
                         <ul class="dropdown">
                             <li><a href="/about/" class="dropdown-link">ビア博いわきって？</a></li>
                             <li><a href="/about/outline.html" class="dropdown-link">開催概要</a></li>
-                            <li><a href="/contact/" class="dropdown-link">お問い合わせ。</a></li>
+                            <li><a href="@@event.contact@@" class="dropdown-link">お問い合わせ。</a></li>
                         </ul>
                     </li>
                     <li class="nav-item has-dropdown">
@@ -35,7 +36,7 @@
                         <ul class="dropdown">
                             <li><a href="/guide/" class="dropdown-link">初めての方へ</a></li>
                             <li><a href="/guide/faq.html" class="dropdown-link">よくある質問</a></li>
-                            <li><a href="/contact/" class="dropdown-link">お問い合わせ。</a></li>
+                            <li><a href="@@event.contact@@" class="dropdown-link">お問い合わせ。</a></li>
                         </ul>
                     </li>
                     <li class="nav-item"><a href="/ticket/" class="nav-link">チケットについて</a></li>
@@ -67,8 +68,8 @@
                         タイムテーブル形式で提供するクラフトビールイベントです。
                     </p>
                     <p style="margin-bottom: 1.8rem;">
-                        約<strong>60ブルワリーのビールを取り扱い</strong>、<br>
-                        3日間で<strong>140種類以上のクラフトビール</strong>を提供します。
+                        <!--edition-only-->約<strong>60ブルワリーのビールを取り扱い</strong>、<br>
+                        @@event.duration@@<strong>140種類以上のクラフトビール</strong>を提供します。<!--end-edition-->
                     </p>
                     <p>
                         時間ごとに提供銘柄が入れ替わるため、<br>

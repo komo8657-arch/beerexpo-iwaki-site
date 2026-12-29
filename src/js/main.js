@@ -1,11 +1,12 @@
+import { initSales } from './sales-ui.js'
 /**
  * ビア博いわき 公式サイト - メインJavaScript v2.1
  * Vite対応 + 二層ナビ + 新着ニュース + ロゴ動的変更 + SNSリンク
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    initSales();
     initNav();   // ナビゲーションを動的生成（全ページ共通）
-    initInfo();  // ★追加: 共通情報（日程・時間等）の一括反映
     initHamburgerMenu();
     initDropdowns();
     initAccordion();
@@ -34,33 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-/**
- * 共通情報（日程・場所・料金など）を info.json から読み込んで全ページに反映
- * クラス名が一致する要素のHTMLを書き換える
- */
-async function initInfo() {
-    try {
-        const response = await fetch('/data/info.json');
-        if (!response.ok) throw new Error('Info data not found');
-        const info = await response.json();
-
-        // クラス名とJSONキーのマッピング（.info-[key] に反映）
-        const keys = [
-            'event_name', 'event_name_en', 'catchphrase',
-            'date_short', 'date_html', 'time_html',
-            'venue_name', 'venue_address', 'fee_html', 'organizer'
-        ];
-
-        keys.forEach(key => {
-            document.querySelectorAll(`.info-${key}`).forEach(el => {
-                el.innerHTML = info[key];
-            });
-        });
-
-    } catch (e) {
-        console.error('info.jsonの読み込みに失敗しました:', e);
-    }
-}
 
 /**
  * ナビゲーションを全ページ共通で動的生成
@@ -108,7 +82,7 @@ function initNav() {
         <li class="nav-item has-dropdown only-pc">
             <a href="/guide/" class="nav-link">ご利用ガイド</a>
             <ul class="dropdown">
-                <li><a href="/contact/" class="dropdown-link">お問い合わせ</a></li>
+                <li><a href="/contact/" data-contact class="dropdown-link">お問い合わせ</a></li>
                 <li><a href="/guide/faq" class="dropdown-link">よくある質問</a></li>
             </ul>
         </li>
@@ -121,9 +95,11 @@ function initNav() {
         <li class="nav-item only-sp"><a href="/access/" class="nav-link">アクセス</a></li>
         <li class="nav-item only-sp"><a href="/news/" class="nav-link">ニュース</a></li>
         <li class="nav-item only-sp"><a href="/guide/faq" class="nav-link">よくある質問</a></li>
-        <li class="nav-item only-sp"><a href="/contact/" class="nav-link">お問い合わせ</a></li>
+        <li class="nav-item only-sp"><a href="/contact/" data-contact class="nav-link">お問い合わせ</a></li>
 
     `;
+    const contact = document.querySelector("meta[name=event-contact]");
+    if (contact) navList.querySelectorAll("[data-contact]").forEach(a => a.href = contact.content);
 }
 
 

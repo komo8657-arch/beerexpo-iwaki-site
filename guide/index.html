@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ビア博いわき2026開催時の参加の流れです。開催は終了いたしました。">
-    <title>ビア博いわき 初めての方へ</title>
+    <meta name="description" content="@@event.compact@@開催時の参加の流れです。開催は@@event.status@@。">
+    <title>@@event.name@@ 初めての方へ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -13,6 +13,7 @@
         rel="stylesheet">
   <script type="module" src="/src/js/main.js"></script>
   <link rel="stylesheet" href="/src/css/style.css">
+    <meta name="event-contact" content="@@event.contact@@">
 </head>
 
 <body>
@@ -75,9 +76,9 @@
         <section class="section">
             <div class="container" style="max-width: 800px;">
 
-                <aside class="step-card" aria-label="開催終了のお知らせ">
-                    <p class="step-heading">ビア博いわき2026は終了いたしました。</p>
-                    <p class="step-body">以下はビア博いわき2026開催時のご案内です。<br>開催内容やチケットの販売条件は、次回開催時に変更となる場合があります。</p>
+                <aside class="step-card" aria-label="開催状況のお知らせ">
+                    <p class="step-heading">@@event.notice@@</p>
+                    <p class="step-body">以下はビア博いわき2026開催時のご案内です。<br>開催内容やチケットの販売条件は、次回開催時に変更となる場合があります。@@event.guideConditions@@</p>@@event.sales@@
                 </aside>
                 <!-- ビール提供について -->
                 <div style="background: var(--color-card-bg); border-radius: 8px; padding: 2rem; margin-bottom: 3rem;">

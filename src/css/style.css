@@ -377,3 +377,41 @@ h3.section-title::after {
 }
 
 .info-box .serving-note { display: inline-block; white-space: nowrap; }
+
+/* Ticket status, scoped to the event panel */
+.sales-panel { margin-block: 1rem; line-height: 1.75; overflow-wrap: anywhere; color: var(--color-secondary); }
+.sales-panel .step-card { margin-block: 1rem; }
+.sales-panel .btn { margin-top: .75rem; min-height: 44px; max-width: 100%; padding: .8rem 1rem; font: inherit; cursor: pointer; }
+.sales-panel :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 4px; }
+.sales-panel a { text-decoration: underline; color: inherit; }
+
+.info-box .info-item .info-fee_html:has(.sales-panel) { min-width: 0; white-space: normal; }
+.sales-panel { white-space: normal; }
+.page-ticket .ticket-section:has(.sales-panel) .step-body br { display: inline; }
+
+/* In document flow below the existing fixed header. */
+.festival-alerts:empty { display:none; }
+.festival-alert { --tone:#184d72; background:#eef7fd; color:#18354d; border-bottom:1px solid var(--tone); }
+.festival-alert.level-important { --tone:#843600; background:#fff1ce; color:#502300; }
+.festival-alert.level-emergency { --tone:#861d30; background:var(--tone); color:#fff; }
+.festival-alert .alert-inner { max-width:1080px; margin:auto; padding:1rem clamp(1rem,4vw,2rem); overflow-wrap:anywhere; line-break:strict; }
+.festival-alert .alert-head { display:flex; align-items:baseline; gap:.4rem .8rem; flex-wrap:wrap; }
+.festival-alert .alert-head span { color:white; background:var(--tone); border-radius:4px; padding:.15em .7em; font-size:.9rem; font-weight:700; }
+.festival-alert.level-emergency .alert-head span { color:var(--tone); background:white; }
+.festival-alert .alert-head h2 { color:inherit; font-size:clamp(1.1rem,2.1vw,1.4rem); line-height:1.5; flex:1 1 13rem; min-width:0; margin:0; }
+.festival-alert p { margin:.45rem 0; line-height:1.75; }
+.festival-alert .alert-meta { display:flex; align-items:center; gap:.25rem 1rem; flex-wrap:wrap; justify-content:space-between; }
+.festival-alert small { font-size:.85rem; }
+.festival-alert a { color:inherit; font-weight:bold; text-decoration:underline; text-underline-offset:.2em; padding:.4rem .2rem; scroll-margin-top:calc(var(--header-height) + 1rem); }
+.festival-alert a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.festival-alert .alert-context { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.festival-alerts .alert-unverified { background:#fff1ce; color:#502300; padding:1rem; text-align:center; }
+
+/* The status line can be longer than a normal event date. */
+.festival-alerts ~ .hero .hero-content { min-width: 0; max-width: 100%; }
+.festival-alerts ~ .hero .hero-info-block { max-width: 100%; overflow-wrap: anywhere; }
+.festival-alerts ~ .hero .hero-info-block .hero-date {
+  white-space: normal;
+  line-break: strict;
+  text-wrap: balance;
+}

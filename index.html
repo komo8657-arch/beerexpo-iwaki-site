@@ -4,16 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ビア博いわきは、全国のブルワリーから取り寄せたクラフトビールをタイムテーブル形式で提供するビアフェスです。2026年5月29日～31日に平中央公園で開催し、全日程を終了いたしました。">
-    <title>ビア博いわき 2026 | クラフトビールイベント</title> <!-- favicon -->
+    <meta name="description" content="@@event.description@@">
+    <title>@@event.name@@ | クラフトビールイベント</title> <!-- favicon -->
     <link rel="icon" href="/assets/img/favicon.png" type="image/png"> <!-- OGP (SNS共有設定) -->
-    <meta property="og:title" content="ビア博いわき 2026 | クラフトビールイベント">
+    <meta property="og:title" content="@@event.name@@ | クラフトビールイベント">
     <meta property="og:description"
-        content="ビア博いわきは、全国のブルワリーから取り寄せたクラフトビールをタイムテーブル形式で提供するビアフェスです。2026年5月29日～31日に平中央公園で開催し、全日程を終了いたしました。">
-    <meta property="og:image" content="/assets/img/ogp.jpg">
+        content="@@event.description@@">
+    <meta property="og:image" content="@@event.ogImage@@">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ja_JP">
-    <meta property="og:site_name" content="ビア博いわき">
+    <meta property="og:site_name" content="@@event.name@@">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,7 @@
         rel="stylesheet">
     <script type="module" src="/src/js/main.js"></script>
     <link rel="stylesheet" href="/src/css/style.css">
+    <meta name="event-contact" content="@@event.contact@@">
 </head>
 
 <body>
@@ -40,7 +41,7 @@
                         <ul class="dropdown">
                             <li><a href="/guide/" class="dropdown-link">初めての方へ</a></li>
                             <li><a href="/guide/faq" class="dropdown-link">よくある質問</a></li>
-                            <li><a href="/contact/" class="dropdown-link">お問い合わせ</a></li>
+                            <li><a href="@@event.contact@@" class="dropdown-link">お問い合わせ</a></li>
                         </ul>
                     </li>
                     <li class="nav-item"><a href="/ticket/" class="nav-link">チケットについて</a></li>
@@ -69,7 +70,7 @@
                 <div class="slide slide-6"></div>
             </div>
             <div class="hero-content">
-                <p class="hero-catchphrase">140種類以上のクラフトビール<br>60ブルワリーが集う<br>タイムテーブル型ビアフェス</p>
+                <p class="hero-catchphrase"><!--edition-only-->140種類以上のクラフトビール<br>60ブルワリーが集う<br><!--end-edition-->タイムテーブル型ビアフェス</p>
                 <p class="hero-subcatchphrase info-subcatchphrase"
                     style="font-size: 0.9rem; font-weight: normal; margin-bottom: 1.5rem; text-shadow: 0 1px 4px rgba(237, 232, 223, 0.9);">
                     時間ごとに提供ビールが変わる、新しいスタイルのクラフトビールイベント</p>
@@ -77,8 +78,8 @@
                     <img src="/assets/img/logo1.png" alt="ビア博いわき" class="hero-logo-img">
                 </h1>
                 <div class="hero-info-block" style="margin-bottom: 2rem;">
-                    <p class="hero-date" style="font-size: 1.3rem; letter-spacing: 0.05em; margin-bottom: 1rem;">ご来場ありがとうございました</p>
-                    <p style="font-size: 1rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.8); line-height: 1.6;">開催日：2026年5月29日（金）〜31日（日）<br>会場：平中央公園</p>
+                    <p class="hero-date" style="font-size: 1.3rem; letter-spacing: 0.05em; margin-bottom: 1rem;">@@event.heading@@</p>
+                    <p style="font-size: 1rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.8); line-height: 1.6;">開催日：@@event.heroDates@@<br>会場：@@event.venue@@</p>
                 </div>
             </div>
         </section>
@@ -87,13 +88,13 @@
         <section class="section" style="background: linear-gradient(135deg, #f8f6f3 0%, #eae6df 100%); padding: 3rem 0;">
             <div class="container" style="max-width: 720px;">
                 <div style="background: #fff; border-radius: 12px; padding: 2.5rem 2rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1px solid #e8e4dd; text-align: center;">
-                    <h2 style="font-size: 1.35rem; color: #2c1810; margin-bottom: 1.5rem; line-height: 1.6; font-weight: 700;">ビア博いわき2026は<br>無事終了いたしました</h2>
+                    <h2 style="font-size: 1.35rem; color: #2c1810; margin-bottom: 1.5rem; line-height: 1.6; font-weight: 700;">@@event.headline@@</h2>
                     <div style="font-size: 0.95rem; color: #4a4a4a; line-height: 2; text-align: left;">
-                        <p style="margin-bottom: 1.2rem;">ビア博いわき2026は、全日程を無事終了いたしました。</p>
-                        <p style="margin-bottom: 1.2rem;">ご来場いただいた皆さま、出店者の皆さま、ビールを届けてくださったブルワリーの皆さま、関係者の皆さま、そして開催を支えてくださったすべての皆さまに心より御礼申し上げます。</p>
-                        <p style="margin-bottom: 1.2rem;">10年目の節目となる今年も、たくさんの方にいわきでクラフトビールを楽しんでいただくことができました。<br>また次のビア博いわきでお会いできる日を楽しみにしています。</p>
+                        <p style="margin-bottom: 1.2rem;">@@event.intro@@</p>
+                        <!--ended-only--><p style="margin-bottom: 1.2rem;">ご来場いただいた皆さま、出店者の皆さま、ビールを届けてくださったブルワリーの皆さま、関係者の皆さま、そして開催を支えてくださったすべての皆さまに心より御礼申し上げます。</p>
+                        <p style="margin-bottom: 1.2rem;">10年目の節目となる今年も、たくさんの方にいわきでクラフトビールを楽しんでいただくことができました。<br>また次のビア博いわきでお会いできる日を楽しみにしています。</p><!--end-only-->
                     </div>
-                    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #8a7a6a; font-weight: 500;">🍺 ビア博いわき実行委員会</p>
+                    <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #8a7a6a; font-weight: 500;">🍺 @@event.organizer@@</p>
                 </div>
             </div>
         </section>
@@ -119,7 +120,7 @@
                         ビア博いわきは、全国のブルワリーから取り寄せたクラフトビールをタイムテーブル形式で提供するクラフトビールイベントです。
                     </p>
                     <p style="margin-bottom: 1.8rem;">
-                        約<strong>60ブルワリーのビールを取り扱い</strong>、3日間で<strong>140種類以上のクラフトビール</strong>を提供しました。
+                        <!--edition-only-->約<strong>60ブルワリーのビールを取り扱い</strong>、3日間で<strong>140種類以上のクラフトビール</strong>を提供しました。<!--end-edition-->
                     </p>
                     <p>
                         時間ごとに提供銘柄が入れ替わるため、1日を通してさまざまなクラフトビールを楽しめます。
@@ -143,7 +144,7 @@
             <div class="container">
                 <h2 class="section-title">イベント詳細・出店情報</h2>
                 <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: var(--spacing-md) 0;">
-                    <a href="/ticket/" class="btn btn-secondary">チケット販売終了のお知らせ</a>
+                    <a href="/ticket/" class="btn btn-secondary">@@event.button@@</a>
                     <a href="/access/" class="btn btn-secondary">会場アクセス</a>
                 </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: var(--spacing-md) 0; margin-top: 0.5rem;">
@@ -156,25 +157,25 @@
 
         <section class="section">
             <div class="container">
-                <h2 class="section-title">ビア博いわき 2026</h2>
+                <h2 class="section-title">@@event.name@@</h2>
                 <div class="info-box">
                     <div class="info-list">
                         <div class="info-item">
                             <span class="info-label">開催日程</span>
-                            <span class="info-value">2026年5月29日(金)・30日(土)・31日(日)</span>
+                            <span class="info-value">@@event.dates@@</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">開催時間</span>
-                            <span class="info-value">5/29 open 17:00 - close 21:00<br>5/30 open 12:00 - close 21:00<br>5/31 open 12:00 - close 20:00<br>※酒類の提供は20:00まで<wbr><span class="serving-note">（31日は19:00まで）</span></span>
+                            <span class="info-value">@@event.hours@@</span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">会場</span>
-                            <span class="info-value"><span class="info-venue_name"></span><br><small
-                                    class="info-venue_address"></small></span>
+                            <span class="info-value"><span class="info-venue_name">@@event.venue@@</span><br><small
+                                    class="info-venue_address">@@event.address@@</small></span>
                         </div>
                         <div class="info-item">
                             <span class="info-label">チケット</span>
-                            <span class="info-value info-fee_html">2026年分は販売終了</span>
+                            <div class="info-value info-fee_html">@@event.fee@@@@event.sales@@</div>
                         </div>
                     </div>
                 </div>

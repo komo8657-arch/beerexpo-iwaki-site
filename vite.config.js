@@ -1,9 +1,11 @@
+import { eventHtml } from './scripts/event-html.mjs';
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import fs from 'fs';
 
 export default defineConfig({
   plugins: [
+    eventHtml(),
     {
       name: 'copy-drinks',
       apply: 'build',
