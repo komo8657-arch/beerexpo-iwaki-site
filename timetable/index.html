@@ -90,9 +90,7 @@
                         <div style="text-align: center; padding: var(--spacing-sm) 0;">
                             <img src="/assets/img/timetable/timetable-20260529.webp" alt="5月29日（金）タイムテーブル" 
                                 style="width: 100%; margin: 0 auto; display: block; max-width: 1100px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s ease;"
-                                onclick="openModal('/assets/img/timetable/timetable-20260529.webp')"
-                                onmouseover="this.style.transform='scale(1.01)'"
-                                onmouseout="this.style.transform='scale(1)'">
+                                data-modal-src="/assets/img/timetable/timetable-20260529.webp">
                         </div>
                     </div>
                     <div
@@ -103,9 +101,7 @@
                         <div style="text-align: center; padding: var(--spacing-sm) 0;">
                             <img src="/assets/img/timetable/timetable-20260530.webp" alt="5月30日（土）タイムテーブル" 
                                 style="width: 100%; margin: 0 auto; display: block; max-width: 1100px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s ease;"
-                                onclick="openModal('/assets/img/timetable/timetable-20260530.webp')"
-                                onmouseover="this.style.transform='scale(1.01)'"
-                                onmouseout="this.style.transform='scale(1)'">
+                                data-modal-src="/assets/img/timetable/timetable-20260530.webp">
                         </div>
                     </div>
                     <div
@@ -116,7 +112,7 @@
                         <div style="text-align: center; padding: var(--spacing-sm) 0;">
                             <img src="/assets/img/timetable/timetable-20260531.webp" alt="5月31日（日）タイムテーブル"
                                 style="width: 100%; margin: 0 auto; display: block; max-width: 1100px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); cursor: pointer;"
-                                onclick="openModal('/assets/img/timetable/timetable-20260531.webp')">
+                                data-modal-src="/assets/img/timetable/timetable-20260531.webp">
                         </div>
                     </div>
                 </div>
@@ -155,44 +151,7 @@
         </div>
     </footer>
 
-    <!-- タイムテーブル画像用モーダル -->
-    <div id="imageModal" class="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease;" onclick="closeModal(event)">
-        <span style="position: absolute; top: 15px; right: 25px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 10000; line-height: 1;" onclick="closeModal(event)">&times;</span>
-        <div class="modal-content-wrapper" style="width: 95%; max-width: 1200px; max-height: 90vh; overflow: auto; border-radius: 8px;">
-            <img id="modalImage" src="" alt="5月29日（金）タイムテーブル" style="width: 100%; min-width: 800px; height: auto; display: block; border-radius: 8px; cursor: default;" onclick="event.stopPropagation()">
-        </div>
-    </div>
 
-    <script>
-        function openModal(imageSrc) {
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            modalImg.src = imageSrc;
-            modal.style.display = 'flex';
-            setTimeout(() => {
-                modal.style.opacity = '1';
-            }, 10);
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(event) {
-            const modal = document.getElementById('imageModal');
-            modal.style.opacity = '0';
-            setTimeout(() => {
-                modal.style.display = 'none';
-                document.body.style.overflow = 'auto';
-            }, 300);
-        }
-
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                const modal = document.getElementById('imageModal');
-                if (modal.style.opacity === '1') {
-                    closeModal(event);
-                }
-            }
-        });
-    </script>
 </body>
 
 </html>

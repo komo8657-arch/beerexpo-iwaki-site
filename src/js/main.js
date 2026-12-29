@@ -1,3 +1,4 @@
+import { initImageViewer } from './image-viewer.js'
 import { initSales } from './sales-ui.js'
 /**
  * ビア博いわき 公式サイト - メインJavaScript v2.1
@@ -8,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSales();
     initNav();   // ナビゲーションを動的生成（全ページ共通）
     initAccordion();
+    initImageViewer();
     initModal();
     initLogo(); // ロゴの動的切り替え
     initSNS();  // SNSリンク
@@ -188,7 +190,7 @@ function initNavigationControls() {
         (toggle.offsetWidth ? toggle : logo).focus({preventScroll:true});
     }
     toggle.addEventListener('click', () => {
-        if (document.querySelector('.modal.active') || document.getElementById('imageModal')?.style.display === 'flex') return;
+        if (document.querySelector('.modal.active, .image-viewer[open]') || document.getElementById('imageModal')?.style.display === 'flex') return;
         document.documentElement.classList.add('visitor-open');
         toggle.setAttribute('aria-expanded', 'true');
         menu.showModal();
@@ -311,7 +313,7 @@ function initModal() {
     if (!modal) return;
 
     // ギャラリーアイテムやマップ画像のクリック
-    document.querySelectorAll('[data-modal-src], .gallery-item img, .map-image').forEach(el => {
+    document.querySelectorAll('.gallery-item img, .map-image').forEach(el => {
         el.addEventListener('click', () => {
             const src = el.dataset.modalSrc || el.src;
             if (modalImg) modalImg.src = src;
