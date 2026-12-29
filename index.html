@@ -23,6 +23,7 @@
     <script type="module" src="/src/js/main.js"></script>
     <link rel="stylesheet" href="/src/css/style.css">
     <meta name="event-contact" content="@@event.contact@@">
+    <link rel="stylesheet" href="/src/css/front.css">
 </head>
 
 <body>
@@ -60,8 +61,8 @@
         </div>
     </header>
     <main class="main"> <!-- ヒーローセクション（スライドショー背景） -->
-        <section class="hero">
-            <div class="hero-slideshow">
+        <section class="hero fv">
+            <div class="scene"><div class="hero-slideshow">
                 <div class="slide slide-1"></div>
                 <div class="slide slide-2"></div>
                 <div class="slide slide-3"></div>
@@ -69,20 +70,7 @@
                 <div class="slide slide-5"></div>
                 <div class="slide slide-6"></div>
             </div>
-            <div class="hero-content">
-                <p class="hero-catchphrase"><!--edition-only-->140種類以上のクラフトビール<br>60ブルワリーが集う<br><!--end-edition-->タイムテーブル型ビアフェス</p>
-                <p class="hero-subcatchphrase info-subcatchphrase"
-                    style="font-size: 0.9rem; font-weight: normal; margin-bottom: 1.5rem; text-shadow: 0 1px 4px rgba(237, 232, 223, 0.9);">
-                    時間ごとに提供ビールが変わる、新しいスタイルのクラフトビールイベント</p>
-                <h1 style="margin-bottom: 1.5rem;">
-                    <img src="/assets/img/logo1.png" alt="ビア博いわき" class="hero-logo-img">
-                </h1>
-                <div class="hero-info-block" style="margin-bottom: 2rem;">
-                    <p class="hero-date" style="font-size: 1.3rem; letter-spacing: 0.05em; margin-bottom: 1rem;">@@event.heading@@</p>
-                    <p style="font-size: 1rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.8); line-height: 1.6;">開催日：@@event.heroDates@@<br>会場：@@event.venue@@</p>
-                </div>
-            </div>
-        </section>
+            <h1><img src="/assets/img/logo3.png" alt="ビア博いわき"></h1><div><p class="pitch"><span>時間ごとに変わる、</span><span>次の一杯。</span></p><p class="facts"><!--edition-only--><span>60ブルワリー、</span><span>140種類以上のクラフトビール。</span><!--end-edition--><span>タイムテーブル型ビアフェス</span></p></div></div><div class="record"><p class="edition"><strong><!--ended-only-->開催終了<!--end-only--></strong>@@event.heading@@</p><p class="where"><b>@@event.heroDates@@</b><span>@@event.venue@@</span></p><details><summary>開催時間・酒類の提供時間</summary><div class="clock">@@event.hours@@</div></details></div><nav aria-label="来場ガイド" class="jump"><a href="/guide/">初めての方へ</a><a href="/ticket/">チケット情報</a><a href="/timetable/">タイムテーブル</a><a href="/access/">アクセス</a></nav></section>
 
         <!-- 開催終了・御礼 -->
         <section class="section" style="background: linear-gradient(135deg, #f8f6f3 0%, #eae6df 100%); padding: 3rem 0;">
