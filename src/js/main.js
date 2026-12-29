@@ -7,14 +7,13 @@ import { initSales } from './sales-ui.js'
 document.addEventListener('DOMContentLoaded', () => {
     initSales();
     initNav();   // ナビゲーションを動的生成（全ページ共通）
-    initHamburgerMenu();
-    initDropdowns();
     initAccordion();
     initModal();
     initLogo(); // ロゴの動的切り替え
     initSNS();  // SNSリンク
 
     // ページ固有の処理
+    initNavigationControls();
     initNews();
 
     // タイムテーブル画像のクリック拡大（トップページ用）
@@ -62,7 +61,7 @@ function initNav() {
             <a href="/timetable/" class="nav-link">タイムテーブル</a>
         </li>
         <li class="nav-item has-dropdown only-pc">
-            <a href="/exhibitors/" class="nav-link">出店情報</a>
+            <a href="/exhibitors.html" class="nav-link">出店情報</a>
             <ul class="dropdown">
                 <li><a href="/exhibitors/breweries" class="dropdown-link">ブルワリー</a></li>
                 <li><a href="/exhibitors/foods" class="dropdown-link">フード</a></li>
@@ -86,16 +85,6 @@ function initNav() {
                 <li><a href="/guide/faq" class="dropdown-link">よくある質問</a></li>
             </ul>
         </li>
-
-        <!-- ================= スマホ用メニュー ================= -->
-        <li class="nav-item only-sp"><a href="/about/outline" class="nav-link">イベント概要</a></li>
-        <li class="nav-item only-sp"><a href="/ticket/" class="nav-link">チケットについて</a></li>
-        <li class="nav-item only-sp"><a href="/timetable/" class="nav-link">タイムテーブル</a></li>
-        <li class="nav-item only-sp"><a href="/exhibitors/" class="nav-link">出店情報</a></li>
-        <li class="nav-item only-sp"><a href="/access/" class="nav-link">アクセス</a></li>
-        <li class="nav-item only-sp"><a href="/news/" class="nav-link">ニュース</a></li>
-        <li class="nav-item only-sp"><a href="/guide/faq" class="nav-link">よくある質問</a></li>
-        <li class="nav-item only-sp"><a href="/contact/" data-contact class="nav-link">お問い合わせ</a></li>
 
     `;
     const contact = document.querySelector("meta[name=event-contact]");
@@ -140,14 +129,7 @@ function initSNS() {
             </a>
         `;
 
-        // PC表示ではリストの最後に追加
-        if (window.innerWidth > 768) {
-            navList.insertAdjacentHTML('beforeend', li.outerHTML);
-        } else {
-            // モバイルでは一旦追加しない、または別のコンテナに追加することを検討
-            // レイアウトを壊さないために、ここではスキップするか、nav-list内ではなく専用の場所に置く
-            // 現状はレイアウト優先でモバイルナビ内には追加しない
-        }
+        navList.append(li);
     }
 
     // 2. フッターSNSリンクの更新
@@ -160,110 +142,152 @@ function initSNS() {
     }
 }
 
-/**
- * ハンバーガーメニュー（モバイル）
- * 責務: ハンバーガーボタンによるメニュー全体の開閉のみ。
- * リンク遷移の制御は initDropdowns() に一任する。
- */
-function initHamburgerMenu() {
-    const hamburger = document.querySelector('.hamburger');
-    const navList = document.querySelector('.nav-list');
-
-    if (!hamburger || !navList) return;
-
-    // ハンバーガーボタンのクリックで開閉
-    hamburger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isActive = navList.classList.contains('active');
-        hamburger.classList.toggle('active');
-        navList.classList.toggle('active');
-        document.body.style.overflow = isActive ? '' : 'hidden';
+function initNavigationControls() {
+    const bar = document.querySelector('.header-inner');
+    const toggle = bar?.querySelector('.hamburger');
+    const list = bar?.querySelector('.nav-list');
+    if (!toggle || !list) return;
+    const logo = bar.querySelector('.logo');
+    const menu = document.createElement('dialog');
+    menu.id = 'visitor-menu';
+    menu.setAttribute('aria-label', 'サイトメニュー');
+    menu.innerHTML = `<div class="visitor-bar"><strong>メニュー</strong>
+        <button type="button" autofocus>閉じる ×</button></div><nav aria-label="ページ一覧"></nav>`;
+    const sections = [
+        ['参加する', ['ビア博いわきとは','/about/'], ['開催概要','/about/outline'], ['初めての方へ','/guide/'], ['チケット','/ticket/']],
+        ['会場で楽しむ', ['タイムテーブル','/timetable/'], ['出店情報','/exhibitors.html'], ['提供ブルワリー','/exhibitors/breweries'], ['フード','/exhibitors/foods'], ['その他のドリンク','/exhibitors/drinks']],
+        ['アクセス・ご案内', ['アクセス','/access/'], ['駐車場','/access/parking'], ['ニュース','/news/'], ['よくある質問','/guide/faq'], ['お問い合わせ', list.querySelector('[data-contact]').getAttribute('href')]]
+    ];
+    const nav = menu.querySelector('nav');
+    for (const [title, ...links] of sections) {
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        nav.append(heading);
+        for (const [label, href] of links) {
+            const a = document.createElement('a');
+            a.href = href;
+            a.textContent = label;
+            nav.append(a);
+        }
+    }
+    const social = list.querySelector('.nav-sns').cloneNode(true);
+    const socials = document.createElement('div');
+    socials.className = 'nav-sns';
+    socials.append(...social.children);
+    nav.append(socials);
+    document.body.append(menu);
+    toggle.setAttribute('aria-controls', menu.id);
+    toggle.setAttribute('aria-haspopup', 'dialog');
+    toggle.setAttribute('aria-expanded', 'false');
+    function closeMenu() {
+        if (!menu.open) return;
+        menu.close();
+        document.documentElement.classList.remove('visitor-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        fit();
+        (toggle.offsetWidth ? toggle : logo).focus({preventScroll:true});
+    }
+    toggle.addEventListener('click', () => {
+        if (document.querySelector('.modal.active') || document.getElementById('imageModal')?.style.display === 'flex') return;
+        document.documentElement.classList.add('visitor-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        menu.showModal();
+        nav.scrollTop = 0;
     });
-
-    // navList内リンクのクリックでメニューを閉じる（リンク遷移はブラウザ標準動作に任せる）
-    navList.addEventListener('click', (e) => {
-        // initDropdowns() 等の他ハンドラが preventDefault 済みの場合は何もしない
-        if (e.defaultPrevented) return;
-
-        const link = e.target.closest('a');
-        if (!link) return;
-
-        // 通常リンクのクリック時にメニュー全体を閉じる（遷移自体はブラウザに任せる）
-        hamburger.classList.remove('active');
-        navList.classList.remove('active');
-        document.body.style.overflow = '';
+    menu.addEventListener('click', e => {
+        if (e.target.closest('a,button')) closeMenu();
     });
-
-    // メニュー外クリックで閉じる
-    document.addEventListener('click', (e) => {
-        if (navList.classList.contains('active') &&
-            !navList.contains(e.target) &&
-            !hamburger.contains(e.target)) {
-            hamburger.classList.remove('active');
-            navList.classList.remove('active');
-            document.body.style.overflow = '';
+    menu.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
+    menu.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMenu();
+        } else if (e.key === 'Tab') {
+            const first = menu.querySelector('button');
+            const last = nav.querySelector('a:last-of-type.nav-sns-link');
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
-}
 
-
-/**
- * ドロップダウンナビ（二層対応）
- * 責務: サブメニューを持つ親リンクのクリック制御のみ。
- * - タッチデバイス判定は isTouchDevice() に統一（window.innerWidth は使用しない）
- * - 1回目クリック: preventDefault + stopPropagation でサブメニューのみ開く
- * - 2回目クリック: ブラウザ標準のリンク遷移に任せる
- */
-function initDropdowns() {
-    const dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
-
-    // タッチデバイス判定（スマホのPC表示モードでも検知）
-    // window.innerWidth との混在を禁止し、この関数のみで判定する
-    const isTouchDevice = () =>
-        window.matchMedia('(hover: none)').matches ||
-        'ontouchstart' in window ||
-        navigator.maxTouchPoints > 0;
-
-    dropdownItems.forEach(item => {
-        const link = item.querySelector('.nav-link');
-
-        link.addEventListener('click', (e) => {
-            // タッチデバイス（スマホのPC表示含む）のみ制御する
-            if (!isTouchDevice()) return;
-
-            if (!item.classList.contains('active')) {
-                // 1回目クリック: サブメニューを開くだけ。ページ遷移させない
-                e.preventDefault();
-                e.stopPropagation(); // initHamburgerMenu() 側へのバブリングも防ぐ
-                item.classList.add('active');
-                // 他のドロップダウンを閉じる
-                dropdownItems.forEach(other => {
-                    if (other !== item) other.classList.remove('active');
-                });
-            }
-            // 2回目クリック（すでに active の時）:
-            // preventDefault も stopPropagation もしないため、ブラウザ標準のリンク遷移が発生する
+    const groups = [...list.querySelectorAll('.has-dropdown')];
+    function expand(current) {
+        for (const item of groups) {
+            item.querySelector('button').setAttribute('aria-expanded', String(item === current));
+            item.classList.toggle('expanded', item === current);
+        }
+    }
+    groups.forEach((item, i) => {
+        const link = item.querySelector('a');
+        const panel = item.querySelector('.dropdown');
+        panel.id = 'visitor-sub-' + i;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sub-toggle';
+        button.setAttribute('aria-controls', panel.id);
+        button.setAttribute('aria-label', link.textContent + 'のサブメニュー');
+        button.setAttribute('aria-expanded','false');
+        button.textContent = '▾';
+        link.after(button);
+        button.addEventListener('click', () => expand(item.classList.contains('expanded') ? null : item));
+        item.addEventListener('pointerenter', e => {
+            if (e.pointerType === 'mouse' && !list.querySelector('.dropdown:focus-within')) expand(item);
+        });
+        item.addEventListener('pointerleave', () => {
+            if (!item.matches(':focus-within') && item.classList.contains('expanded')) expand(null);
+        });
+        item.addEventListener('focusout', e => {
+            if (!item.contains(e.relatedTarget) && item.classList.contains('expanded')) expand(null);
         });
     });
-
-    // ページ上の他の場所をタップしたらすべて閉じる
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.nav-item.has-dropdown')) {
-            dropdownItems.forEach(item => item.classList.remove('active'));
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.has-dropdown')) expand(null);
+    });
+    list.addEventListener('keydown', e => {
+        const group = e.target.closest('.expanded');
+        if (e.key === 'Escape' && group) {
+            e.stopPropagation();
+            expand(null);
+            group.querySelector('button').focus();
         }
     });
 
-    // リサイズ時にドロップダウン状態をリセット（タッチデバイスでなくなった場合）
+    // Measure the intrinsic desktop row even when the compact menu is selected.
+    function fit() {
+        // Opening the dialog hides the scrollbar, temporarily widening the header.
+        if (menu.open) return;
+        const padding = parseFloat(getComputedStyle(bar).paddingLeft);
+        const compact = innerWidth <= 768 ||
+            logo.offsetWidth + list.scrollWidth + 2 * padding + 24 > bar.clientWidth;
+        if (compact === bar.classList.contains('compact')) return;
+        const move = list.contains(document.activeElement) || toggle === document.activeElement;
+        bar.classList.toggle('compact', compact);
+        closeMenu();
+        expand(null);
+        if (move) (compact ? toggle : logo).focus();
+    }
+    let width = innerWidth;
     window.addEventListener('resize', () => {
-        if (!isTouchDevice()) {
-            dropdownItems.forEach(item => item.classList.remove('active'));
+        if (width !== innerWidth) {
+            width = innerWidth;
+            closeMenu();
+            if (list.querySelector('.dropdown:focus-within')) list.querySelector('.expanded button')?.focus();
+            expand(null);
         }
+        fit();
     });
+    const observer = new ResizeObserver(fit);
+    [bar, logo, list].forEach(el => observer.observe(el));
+    window.addEventListener('pagehide', closeMenu);
+    fit();
 }
 
-/**
- * アコーディオン（FAQ）
- */
 function initAccordion() {
     const accordionHeaders = document.querySelectorAll('.accordion-header');
 
