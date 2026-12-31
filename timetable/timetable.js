@@ -1,16 +1,17 @@
 import {createStars} from './stars.js'
 import {load, showPicture} from './loader.js'
 import {timeline,observe} from './schedule.js'
-load().then(start).catch(()=>{document.querySelector('#taps').textContent='予定を確認できません。再読み込みして、会場の案内をご確認ください。'})
+const archived=document.querySelector('#taps').dataset.archive==='true'
+load().then(start).catch(()=>{if(archived){document.querySelector('#taps').hidden=true;document.querySelector('#archive-images').hidden=false;return}document.querySelector('#taps').textContent='予定を確認できません。再読み込みして、会場の案内をご確認ください。'})
 import {updates} from './updates.js'
 function start(doc){
 let {days,slots,lanes,beers,year}=doc
 const el=document.getElementById('taps'),arch=document.getElementById('old-table'),pop=document.getElementById('beer-info')
 const stars=createStars(year,refreshFav),saved=stars.saved
 let schedule=timeline(days,slots),bands=schedule.bands,period=schedule.period
-let state=schedule.at(Date.now()),follow=true
-const suggested=()=>state.currentBand||state.upcoming||bands.at(-1)
-const first=d=>bands.find(b=>b.d===d&&b.end>state.ms)||bands.filter(b=>b.d===d).at(-1)
+let state=schedule.at(archived?Date.parse(days.at(-1).date+'T'+days.at(-1).close+'+09:00'):Date.now()),follow=true
+const suggested=()=>archived?bands[0]:state.currentBand||state.upcoming||bands.at(-1)
+const first=d=>archived?bands.find(b=>b.d===d):bands.find(b=>b.d===d&&b.end>state.ms)||bands.filter(b=>b.d===d).at(-1)
 let chosen=suggested(),lane=days[chosen.d].lanes[0].id,mode='time',search='',current,anchor,sy
 const filters={date:'',laneNo:'',style:'',origin:''}
 let notes=slots.some(s=>s.beer.note)
@@ -55,7 +56,7 @@ const lines=ss=>!ss.length&&mode==='lane'?'<p>提供予定なし</p>':ss.length?
  const b=s.beer,l=s.lane,t=mode==='time',selected=mode==='lane'&&chosen.rows.includes(s)
  const badge=t?btn('jump'+l.id,'<small>レーン ›</small>'+String(l.id).padStart(2,'0'),false,'class="badge" aria-label="レーン'+l.id+' '+l.name+'の一日を見る"'+tone(l)):''
  const context=t?l.name:mode==='lane'?l.id+' '+l.name:date(s.d)+' ・ '+l.id+' '+l.name
- return '<article class="'+(selected?'selected ':'')+(stopped(s)?'stopped ':'')+(state.status(s)==='now'?'live':'')+'">'+badge+'<button class="beer" data-do="detail'+s.id+'">'+(t?'':'<span class="stamp">'+(mode==='fav'?time(period(s).start)+'<small>〜'+time(period(s).end)+'</small>':time(period(s).start))+'</span>')+'<span class="entry"><span class="context">'+context+'</span>'+(t&&!noticeFor(s)?'':'<em class="'+(s.state?'notice':'')+'">'+(t?noticeFor(s):label(s))+'</em>')+'<strong>'+b.name+'</strong><span>'+b.brew+'</span><span class="spec">'+b.style+'　'+b.abv+'%</span></span>'+icon('right')+'</button>'+fav(b)+'</article>'
+ return '<article class="'+(selected?'selected ':'')+(stopped(s)?'stopped ':'')+(state.status(s)==='now'?'live':'')+'">'+badge+'<button class="beer" data-do="detail'+s.id+'">'+(t?'':'<span class="stamp">'+(mode==='fav'?time(period(s).start)+'<small>〜'+time(period(s).end)+'</small>':time(period(s).start))+'</span>')+'<span class="entry"><span class="context">'+context+'</span>'+(t&&!noticeFor(s)?'':'<em class="'+(s.state?'notice':'')+'">'+(t?noticeFor(s):label(s))+'</em>')+'<strong>'+b.name+'</strong><span>'+b.brew+'</span><span class="spec">'+b.style+'　'+(b.abv?b.abv+'%':'')+'</span></span>'+icon('right')+'</button>'+fav(b)+'</article>'
 }).join(''):'<p class="zero">'+(mode==='fav'?'時間・レーン・検索から☆を押すと、その銘柄の全予定をここで確認できます。':'該当する銘柄がありません。検索条件を変えてください。')+'</p>'
 const norm=s=>s.normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96))
 const field=(s,k)=>String(({date:s.d,laneNo:s.lane.id})[k]??s.beer[k])
@@ -72,7 +73,7 @@ const options=(k,label)=>'<select aria-label="'+label+'" id="'+k+'"><option valu
 function panel(){
  const day=chosen.d,hours=bands.filter(b=>b.d===day)
 
- if(mode==='search')return '<h2>全日程から検索</h2><div class="query"><input type="search" aria-label="銘柄検索" placeholder="銘柄・醸造所・産地'+(notes?'・特徴':'')+'">'+btn('clear','クリア')+'</div><details><summary>絞り込み ・ 日付、レーン、スタイル、産地</summary><div class="filters">'+options('date','日程')+options('laneNo','レーン')+options('style','スタイル')+options('origin','産地')+'</div></details><div id="matches">'+results()+'</div>'
+ if(mode==='search')return '<h2>全日程から検索</h2><div class="query"><input type="search" aria-label="銘柄検索" placeholder="銘柄・醸造所'+(archived?'':'・産地')+(notes?'・特徴':'')+'">'+btn('clear','クリア')+'</div><details><summary>絞り込み ・ 日付、レーン、スタイル'+(archived?'':'、産地')+'</summary><div class="filters">'+options('date','日程')+options('laneNo','レーン')+options('style','スタイル')+(archived?'':options('origin','産地'))+'</div></details><div id="matches">'+results()+'</div>'
  if(mode==='fav')return favoritePanel()
  const list=slots.filter(s=>s.d===day)
  const dates='<div class="dates">'+days.map((x,i)=>btn('day'+i,'<small>DAY '+(i+1)+'</small>'+x.label,i===day)).join('')+'</div>'
@@ -101,7 +102,7 @@ function syncView(){
  const auto=follow&&mode==='time', live=state.phase==='active'
  const bar=el.querySelector('.anchorbar')
  const paused=live&&mode==='time'&&!auto&&chosen===state.active
- bar.hidden=live&&auto
+ bar.hidden=archived||live&&auto
  bar.querySelector('span').textContent=paused?'この時間帯で固定中':live?'現在の予定　'+date(state.today)+' '+range(state.active):headline()
  bar.querySelector('button').hidden=auto
  bar.querySelector('button').textContent=paused?'自動切替に戻す':live?'今の予定に戻る':state.upcoming?'次の予定へ':'最終枠へ'
@@ -110,7 +111,7 @@ function draw(){
  el.className='timetable'
  const order=['time','lane','search','fav']
  const names={time:'時間',lane:'レーン',search:'検索',fav:'お気に入り'}
- el.innerHTML='<div class="mast"><div><div class="sign">'+year+'年 提供予定</div><h1>タイムテーブル</h1><p class="caution">原則毎時入れ替え・売り切れ次第終了</p></div>'+btn('image',icon('image')+'画像版',mode==='image')+'</div><div class="tools">'+order.map(k=>btn(k,icon(k)+names[k]+(k==='fav'?' ('+saved.size+')':''),mode===k)).join('')+'</div><div class="anchorbar"><span></span>'+btn('return','今の予定に戻る')+'</div><div class="body">'+panel()+'</div>'
+ el.innerHTML='<div class="mast"><div><div class="sign">'+year+(archived?'年 開催終了':'年 提供予定')+'</div><h1>タイムテーブル</h1><p class="caution">'+(archived?'当時の提供予定です':'原則毎時入れ替え・売り切れ次第終了')+'</p></div>'+btn('image',icon('image')+'画像版',mode==='image')+'</div><div class="tools">'+order.map(k=>btn(k,icon(k)+names[k]+(k==='fav'?' ('+saved.size+')':''),mode===k)).join('')+'</div><div class="anchorbar"><span></span>'+btn('return','今の予定に戻る')+'</div><div class="body">'+panel()+'</div>'
  el.querySelector('.tools').after(service)
  syncView()
  feedback()
@@ -120,7 +121,7 @@ function draw(){
 }
 function detail(s){
  const b=s.beer
- pop.innerHTML='<div class="topbar"><strong>銘柄詳細</strong>'+btn('close','閉じる ×')+'</div><div class="inset"><span>'+b.origin+'　／　'+b.brew+'</span><h2 id="beerTitle">'+b.name+'</h2><strong>'+b.style+'　'+b.abv+'%</strong>'+fav(b)+(b.note&&notes?'<p class="note">'+b.note+'</p>':'')+'<h3>この銘柄の提供予定</h3>'+slots.filter(x=>x.beer===b).map(x=>'<p class="other '+(x===s?'chosen ':'')+(stopped(x)?'stopped':'')+'"><b>'+(x===s?'選択枠 ・ ':'')+date(x.d)+'　'+range(period(x))+'</b><br>'+x.lane.id+'　'+x.lane.name+'　'+'<span class="detail-state">'+label(x)+'</span></p>').join('')+'<p>売り切れ次第終了 ・ 在庫は会場でご確認ください。</p></div><div class="detail-actions"><button type="button" data-do="closeBottom">一覧に戻る</button></div>'
+ pop.innerHTML='<div class="topbar"><strong>銘柄詳細</strong>'+btn('close','閉じる ×')+'</div><div class="inset"><span>'+(b.origin?b.origin+'　／　':'')+b.brew+'</span><h2 id="beerTitle">'+b.name+'</h2><strong>'+b.style+'　'+(b.abv?b.abv+'%':'')+'</strong>'+fav(b)+(b.note&&notes?'<p class="note">'+b.note+'</p>':'')+'<h3>この銘柄の提供予定</h3>'+slots.filter(x=>x.beer===b).map(x=>'<p class="other '+(x===s?'chosen ':'')+(stopped(x)?'stopped':'')+'"><b>'+(x===s?'選択枠 ・ ':'')+date(x.d)+'　'+range(period(x))+'</b><br>'+x.lane.id+'　'+x.lane.name+'　'+'<span class="detail-state">'+label(x)+'</span></p>').join('')+'<p>'+(archived?'2026年の開催は終了しました。':'売り切れ次第終了 ・ 在庫は会場でご確認ください。')+'</p></div><div class="detail-actions"><button type="button" data-do="closeBottom">一覧に戻る</button></div>'
  pop.showModal();pop.scrollTop=0;feedback();document.documentElement.classList.add('beer-reading')
 }
 const confirmAll=document.createElement('dialog')
@@ -141,7 +142,7 @@ function datedLines(items){
   if(!list.length)return ''
   const when=calendarDay(d)
   const delta=(when.getTime()-Math.floor((state.ms+32400000)/86400000)*86400000)/86400000
-  const tag=delta===0?'今日':delta===1?'明日':''
+  const tag=archived?'':delta===0?'今日':delta===1?'明日':''
   const level=state.before?'h3':'h4'
   return '<'+level+' class="day-mark"><time datetime="'+when.toISOString().slice(0,10)+'">'+date(d)+'（'+weekday.format(when)+'）</time>'+(tag?'<span>'+tag+'</span>':'')+'</'+level+'>'+lines(list)
  }).join('')
@@ -160,7 +161,7 @@ function favoritePanel(){
   const list=matches.filter(s=>rank(s)===i)
   if(!list.length)return ''
   const heading=name+'（'+list.length+'枠）'
-  return i===2?'<details class="finished"><summary>'+heading+'</summary>'+datedLines(list)+'</details>':'<h3 class="star-band">'+heading+'</h3>'+datedLines(list)
+  return i===2?'<details class="finished"'+(archived?' open':'')+'><summary>'+heading+'</summary>'+datedLines(list)+'</details>':'<h3 class="star-band">'+heading+'</h3>'+datedLines(list)
  }).join('')+orphan
 }
 function feedback(){
@@ -356,7 +357,7 @@ function refreshTime(next){
  window.scrollTo({top:y,behavior:'instant'})
 }
 confirmAll.addEventListener('close',()=>{if(dirty){dirty=false;redrawBody()}})
-const service=updates(el,doc,next=>{
+const service=archived?document.createDocumentFragment():updates(el,doc,next=>{
  const plan=timeline(next.days,next.slots)
  const now=plan.at(Date.now())
  const day=days[chosen.d].date
@@ -386,6 +387,7 @@ const service=updates(el,doc,next=>{
  cancel()
  cancel=observe(schedule,refreshTime)
 })
-let cancel=observe(schedule,refreshTime)
+let cancel=archived?null:observe(schedule,refreshTime)
+if(archived)draw()
 
 }

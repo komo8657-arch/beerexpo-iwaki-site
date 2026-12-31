@@ -5,9 +5,9 @@ export function renderTimetable(html,event,board){
   const archive=year===2026&&status==='ended'
   const block=/<!--timetable-start-->([\s\S]*?)<!--timetable-end-->/
   if(!block.test(html))throw Error('タイムテーブル位置不明')
-  if(archive)return html.replace(block,'$1')
+  if(archive&&!board)return html.replace(block,'$1')
   const notice={ended:'開催は終了しました。',postponed:'開催は延期となりました。',cancelled:'開催は中止となりました。'}[status]
-  if(notice||!board||!['live','upcoming'].includes(status)){
+  if(!archive&&(notice||!board||!['live','upcoming'].includes(status))){
     const text=notice||'タイムテーブルは未発表です。発表までお待ちください。'
     return html.replace(block,()=>'<section class="section container"><h1>タイムテーブル</h1><p>'+text+'</p></section>')
   }
@@ -22,10 +22,10 @@ export function renderTimetable(html,event,board){
   }).join('')
   return html.replace('</head>','<link rel="stylesheet" href="./timetable.css"><script type="module" src="./timetable.js"></script></head>')
     .replace(block,()=>`
-      <div id="taps" data-year="${year}" data-sequence="${board.sequence}" data-calendar='${JSON.stringify(calendar)}' data-digest="${board.hash}"><p role="status">最新の提供状況は会場でご確認ください。</p></div>
+      <div id="taps" data-archive="${archive}" data-year="${year}" data-sequence="${board.sequence}" data-calendar='${JSON.stringify(calendar)}' data-digest="${board.hash}"><p role="status">${archive?"2026年の開催は終了しました。過去の提供予定を読み込んでいます。":"最新の提供状況は会場でご確認ください。"}</p></div>
       <dialog id="beer-info" aria-labelledby="beerTitle"></dialog>
       <div id="old-table" hidden style="max-width:1000px;margin:auto;padding:12px 12px 110px">
         <p id="picture-status" aria-live="polite"></p><img hidden style="width:100%;cursor:zoom-in" alt="タイムテーブル" data-modal-src="">
       </div>
-      <noscript><section class="container"><h1>タイムテーブル</h1>画像は作成時の予定です。最新の状況は会場でご確認ください。${fallback}</section></noscript>`)
+      ${archive?'<section id="archive-images" hidden>2026年の開催は終了しました。画像版で当時の予定をご確認ください。'+fallback+'</section>':''}<noscript><section class="container"><h1>タイムテーブル</h1>${archive?"2026年の開催は終了しました。以下は当時の提供予定です。":"画像は作成時の予定です。最新の状況は会場でご確認ください。"}${fallback}</section></noscript>`)
 }
