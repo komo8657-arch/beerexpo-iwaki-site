@@ -4,15 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ビア博いわきの駐車場案内。近隣の公共駐車場情報をご紹介します。">
-    <title>駐車場のご案内 | ビア博いわき</title>
+    <meta name="description" content="@@event.compact@@の駐車場案内。近隣の公共駐車場情報をご紹介します。">
+    <title>駐車場のご案内 | @@event.name@@</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet">
+
   <script type="module" src="/src/js/main.js"></script>
   <link rel="stylesheet" href="/src/css/style.css">
+    <meta name="event-contact" content="@@event.contact@@">
 </head>
 
 <body>
@@ -21,9 +23,7 @@
             <a href="/" class="logo"><span class="logo-text">🍺 ビア博いわき</span></a>
             <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
             <nav class="nav">
-                <ul class="nav-list">
-                    <!-- main.js で動的に生成されます -->
-                </ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -32,7 +32,7 @@
         <div class="page-header">
             <div class="container">
                 <h1 class="page-title">駐車場</h1>
-                <p class="page-subtitle">近隣の駐車場案内（公共）</p>
+                <p class="page-subtitle">@@event.notice@@</p>
             </div>
         </div>
 
@@ -46,13 +46,14 @@
 
         <section class="section">
             <div class="container">
-                <!-- 駐車場基本情報 -->
+                <!--venue-2026--><!-- 駐車場基本情報 -->
                 <div
                     style="background-color: var(--color-card-bg); padding: var(--spacing-lg); border-radius: var(--radius-lg); margin-bottom: var(--spacing-xl);">
                     <h2 class="section-title" style="margin-bottom: 1rem;">🅿️ いわき市公共駐車場（アリオス周辺）</h2>
                     <p style="margin-bottom: 1rem; line-height: 1.8;">
+                        <strong>専用駐車場はありません。</strong>公共駐車場は台数に限りがあります。<br>
                         会場の<span class="info-venue_name"
-                            style="font-weight: bold;">平中央公園</span>は<strong>いわき芸術文化交流館アリオス</strong>に隣接しているため、その周辺の公共駐車場が利用可能であり、徒歩圏内で便利です。<br>
+                            style="font-weight: bold;">@@event.venue@@</span>は<strong>いわき芸術文化交流館アリオス</strong>に隣接しているため、その周辺の公共駐車場が利用可能であり、徒歩圏内で便利です。<br>
                         以下の市営駐車場をご利用ください。
                     </p>
                     <p style="color: #c53030; font-weight: bold; font-size: 0.95rem;">
@@ -131,7 +132,7 @@
                 <!-- 注意事項アラート（共通） -->
                 <div
                     style="background-color: #fff3cd; color: #856404; padding: var(--spacing-md); border-left: 4px solid #ffeeba; border-radius: var(--radius-sm); margin-top: var(--spacing-xl);">
-                    <h4 style="margin-bottom: 0.5rem;">⚠ ご来場に関するお願い</h4>
+                    <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem;">⚠ ご来場に関するお願い</h2>
                     <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem;">
                         <li>イベント当日は公共交通機関またはタクシーのご利用を推奨します。</li>
                         <li><strong>飲酒運転は法律で禁止されています。運転される方への酒類の提供はお断りいたします。</strong>お酒を飲まれる方は、運転代行や公共交通機関をご利用ください。</li>
@@ -139,6 +140,7 @@
                         <li>他店舗駐車場、コンビニ、マンション等の施設の<strong>無断駐車は厳禁</strong>です。民間のコインパーキングか公共駐車場をご利用ください。</li>
                     </ul>
                 </div>
+                <!--end-venue--><!--alternate-parking-->
             </div>
         </section>
     </main>
@@ -162,10 +164,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -173,7 +172,8 @@
             </div>
         </div>
     </footer>
-
+
+
 </body>
 
 </html>

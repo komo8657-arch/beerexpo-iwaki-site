@@ -1,22 +1,20 @@
+import { initImageViewer } from './image-viewer.js'
+import { initSales } from './sales-ui.js'
 /**
  * ビア博いわき 公式サイト - メインJavaScript v2.1
- * Vite対応 + 二層ナビ + 新着ニュース + ロゴ動的変更 + SNSリンク
+ * Vite対応 + 二層ナビ + 新着ニュース + ロゴ動的変更
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-    initNav();   // ナビゲーションを動的生成（全ページ共通）
-    initInfo();  // ★追加: 共通情報（日程・時間等）の一括反映
-    initHamburgerMenu();
-    initDropdowns();
+    initSales();
     initAccordion();
+    initImageViewer();
     initModal();
     initLogo(); // ロゴの動的切り替え
-    initSNS();  // SNSリンク
 
     // ページ固有の処理
-    if (document.getElementById('news-list')) loadNewsData();
-    if (document.getElementById('news-detail')) initNewsDetail();
-    if (document.getElementById('news-all-list')) loadNewsList();
+    initNavigationControls();
+    initNews();
 
     // タイムテーブル画像のクリック拡大（トップページ用）
     const timetableContainer = document.querySelector('.timetable-img-container');
@@ -36,98 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-/**
- * 共通情報（日程・場所・料金など）を info.json から読み込んで全ページに反映
- * クラス名が一致する要素のHTMLを書き換える
- */
-async function initInfo() {
-    try {
-        const response = await fetch('/data/info.json');
-        if (!response.ok) throw new Error('Info data not found');
-        const info = await response.json();
-
-        // クラス名とJSONキーのマッピング（.info-[key] に反映）
-        const keys = [
-            'event_name', 'event_name_en', 'catchphrase',
-            'date_short', 'date_html', 'time_html',
-            'venue_name', 'venue_address', 'fee_html', 'organizer'
-        ];
-
-        keys.forEach(key => {
-            document.querySelectorAll(`.info-${key}`).forEach(el => {
-                el.innerHTML = info[key];
-            });
-        });
-
-    } catch (e) {
-        console.error('info.jsonの読み込みに失敗しました:', e);
-    }
-}
-
-/**
- * ナビゲーションを全ページ共通で動的生成
-
- * ここを変更するだけで全ページのナビが更新される
- */
-function initNav() {
-    const navList = document.querySelector('.nav-list');
-    if (!navList) return;
-
-    navList.innerHTML = `
-        <!-- ================= PC用メニュー ================= -->
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/about/" class="nav-link">ビア博とは</a>
-            <ul class="dropdown">
-                <li><a href="/about/" class="dropdown-link">ビア博いわきとは</a></li>
-                <li><a href="/guide/" class="dropdown-link">初めての方へ</a></li>
-                <li><a href="/about/outline" class="dropdown-link">開催概要</a></li>
-            </ul>
-        </li>
-        <li class="nav-item only-pc">
-            <a href="/ticket/" class="nav-link">チケットについて</a>
-        </li>
-        <li class="nav-item only-pc">
-            <a href="/timetable/" class="nav-link">タイムテーブル</a>
-        </li>
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/exhibitors/" class="nav-link">出店情報</a>
-            <ul class="dropdown">
-                <li><a href="/exhibitors/breweries" class="dropdown-link">ブルワリー</a></li>
-                <li><a href="/exhibitors/foods" class="dropdown-link">フード</a></li>
-                <li><a href="/exhibitors/drinks" class="dropdown-link">ドリンク</a></li>
-            </ul>
-        </li>
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/access/" class="nav-link">アクセス</a>
-            <ul class="dropdown">
-                <li><a href="/access/" class="dropdown-link">地図・アクセス方法</a></li>
-                <li><a href="/access/parking" class="dropdown-link">近隣の駐車場</a></li>
-            </ul>
-        </li>
-        <li class="nav-item only-pc">
-            <a href="/news/" class="nav-link">ニュース</a>
-        </li>
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/guide/" class="nav-link">ご利用ガイド</a>
-            <ul class="dropdown">
-                <li><a href="/contact/" class="dropdown-link">お問い合わせ</a></li>
-                <li><a href="/guide/faq" class="dropdown-link">よくある質問</a></li>
-            </ul>
-        </li>
-
-        <!-- ================= スマホ用メニュー ================= -->
-        <li class="nav-item only-sp"><a href="/about/outline" class="nav-link">イベント概要</a></li>
-        <li class="nav-item only-sp"><a href="/ticket/" class="nav-link">チケットについて</a></li>
-        <li class="nav-item only-sp"><a href="/timetable/" class="nav-link">タイムテーブル</a></li>
-        <li class="nav-item only-sp"><a href="/exhibitors/" class="nav-link">出店情報</a></li>
-        <li class="nav-item only-sp"><a href="/access/" class="nav-link">アクセス</a></li>
-        <li class="nav-item only-sp"><a href="/news/" class="nav-link">ニュース</a></li>
-        <li class="nav-item only-sp"><a href="/guide/faq" class="nav-link">よくある質問</a></li>
-        <li class="nav-item only-sp"><a href="/contact/" class="nav-link">お問い合わせ</a></li>
-
-    `;
-}
-
 
 /**
  * ロゴ画像の初期化・切り替え
@@ -145,151 +51,152 @@ function initLogo() {
     });
 }
 
-/**
- * SNSリンクの追加・更新
- */
-function initSNS() {
-    const FACEBOOK_URL = 'https://www.facebook.com/share/1Dox9zMMon/';
-    const INSTAGRAM_URL = 'https://www.instagram.com/beer_expo_iwaki?igsh=a3d5M3U2endramh2';
-
-    // 1. ヘッダーナビゲーションへの追加
-    const navList = document.querySelector('.nav-list');
-    if (navList && !navList.querySelector('.nav-sns')) {
-        const li = document.createElement('li');
-        li.className = 'nav-item nav-sns';
-        li.innerHTML = `
-            <a href="${FACEBOOK_URL}" target="_blank" rel="noopener" class="nav-sns-link" aria-label="Facebook">
-                <span style="font-family: sans-serif; font-weight: bold;">f</span>
-            </a>
-            <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="nav-sns-link" aria-label="Instagram">
-                <span>📷</span>
-            </a>
-        `;
-
-        // PC表示ではリストの最後に追加
-        if (window.innerWidth > 768) {
-            navList.insertAdjacentHTML('beforeend', li.outerHTML);
-        } else {
-            // モバイルでは一旦追加しない、または別のコンテナに追加することを検討
-            // レイアウトを壊さないために、ここではスキップするか、nav-list内ではなく専用の場所に置く
-            // 現状はレイアウト優先でモバイルナビ内には追加しない
+function initNavigationControls() {
+    const bar = document.querySelector('.header-inner');
+    const toggle = bar?.querySelector('.hamburger');
+    const list = bar?.querySelector('.nav-list');
+    if (!toggle || !list) return;
+    const logo = bar.querySelector('.logo');
+    const menu = document.createElement('dialog');
+    menu.id = 'visitor-menu';
+    menu.setAttribute('aria-label', 'サイトメニュー');
+    menu.innerHTML = `<div class="visitor-bar"><strong>メニュー</strong>
+        <button type="button" autofocus>閉じる ×</button></div><nav aria-label="ページ一覧"></nav>`;
+    const sections = [
+        ['参加する', ['ビア博いわきとは','/about/'], ['開催概要','/about/outline'], ['初めての方へ','/guide/'], ['チケット','/ticket/']],
+        ['会場で楽しむ', ['タイムテーブル','/timetable/'], ['出店情報','/exhibitors.html'], ['提供ブルワリー','/exhibitors/breweries'], ['フード','/exhibitors/foods'], ['その他のドリンク','/exhibitors/drinks']],
+        ['アクセス・ご案内', ['アクセス','/access/'], ['駐車場','/access/parking'], ['ニュース','/news/'], ['よくある質問','/guide/faq'], ['お問い合わせ', list.querySelector('[data-contact]').getAttribute('href')]]
+    ];
+    const nav = menu.querySelector('nav');
+    for (const [title, ...links] of sections) {
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        nav.append(heading);
+        for (const [label, href] of links) {
+            const a = document.createElement('a');
+            a.href = href;
+            a.textContent = label;
+            nav.append(a);
         }
     }
-
-    // 2. フッターSNSリンクの更新
-    const footerSocial = document.querySelector('.footer-social');
-    if (footerSocial) {
-        footerSocial.innerHTML = `
-            <a href="${FACEBOOK_URL}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">f</a>
-            <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">📷</a>
-        `;
+    const social = list.querySelector('.nav-sns').cloneNode(true);
+    const socials = document.createElement('div');
+    socials.className = 'nav-sns';
+    socials.append(...social.children);
+    nav.append(socials);
+    document.body.append(menu);
+    toggle.setAttribute('aria-controls', menu.id);
+    toggle.setAttribute('aria-haspopup', 'dialog');
+    toggle.setAttribute('aria-expanded', 'false');
+    function closeMenu() {
+        if (!menu.open) return;
+        menu.close();
+        document.documentElement.classList.remove('visitor-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        fit();
+        (toggle.offsetWidth ? toggle : logo).focus({preventScroll:true});
     }
-}
-
-/**
- * ハンバーガーメニュー（モバイル）
- * 責務: ハンバーガーボタンによるメニュー全体の開閉のみ。
- * リンク遷移の制御は initDropdowns() に一任する。
- */
-function initHamburgerMenu() {
-    const hamburger = document.querySelector('.hamburger');
-    const navList = document.querySelector('.nav-list');
-
-    if (!hamburger || !navList) return;
-
-    // ハンバーガーボタンのクリックで開閉
-    hamburger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isActive = navList.classList.contains('active');
-        hamburger.classList.toggle('active');
-        navList.classList.toggle('active');
-        document.body.style.overflow = isActive ? '' : 'hidden';
+    toggle.addEventListener('click', () => {
+        if (document.querySelector('.modal.active, .image-viewer[open]') || document.getElementById('imageModal')?.style.display === 'flex') return;
+        document.documentElement.classList.add('visitor-open');
+        toggle.setAttribute('aria-expanded', 'true');
+        menu.showModal();
+        nav.scrollTop = 0;
     });
-
-    // navList内リンクのクリックでメニューを閉じる（リンク遷移はブラウザ標準動作に任せる）
-    navList.addEventListener('click', (e) => {
-        // initDropdowns() 等の他ハンドラが preventDefault 済みの場合は何もしない
-        if (e.defaultPrevented) return;
-
-        const link = e.target.closest('a');
-        if (!link) return;
-
-        // 通常リンクのクリック時にメニュー全体を閉じる（遷移自体はブラウザに任せる）
-        hamburger.classList.remove('active');
-        navList.classList.remove('active');
-        document.body.style.overflow = '';
+    menu.addEventListener('click', e => {
+        if (e.target.closest('a,button')) closeMenu();
     });
-
-    // メニュー外クリックで閉じる
-    document.addEventListener('click', (e) => {
-        if (navList.classList.contains('active') &&
-            !navList.contains(e.target) &&
-            !hamburger.contains(e.target)) {
-            hamburger.classList.remove('active');
-            navList.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-}
-
-
-/**
- * ドロップダウンナビ（二層対応）
- * 責務: サブメニューを持つ親リンクのクリック制御のみ。
- * - タッチデバイス判定は isTouchDevice() に統一（window.innerWidth は使用しない）
- * - 1回目クリック: preventDefault + stopPropagation でサブメニューのみ開く
- * - 2回目クリック: ブラウザ標準のリンク遷移に任せる
- */
-function initDropdowns() {
-    const dropdownItems = document.querySelectorAll('.nav-item.has-dropdown');
-
-    // タッチデバイス判定（スマホのPC表示モードでも検知）
-    // window.innerWidth との混在を禁止し、この関数のみで判定する
-    const isTouchDevice = () =>
-        window.matchMedia('(hover: none)').matches ||
-        'ontouchstart' in window ||
-        navigator.maxTouchPoints > 0;
-
-    dropdownItems.forEach(item => {
-        const link = item.querySelector('.nav-link');
-
-        link.addEventListener('click', (e) => {
-            // タッチデバイス（スマホのPC表示含む）のみ制御する
-            if (!isTouchDevice()) return;
-
-            if (!item.classList.contains('active')) {
-                // 1回目クリック: サブメニューを開くだけ。ページ遷移させない
+    menu.addEventListener('cancel', e => { e.preventDefault(); closeMenu(); });
+    menu.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeMenu();
+        } else if (e.key === 'Tab') {
+            const first = menu.querySelector('button');
+            const last = nav.querySelector('a:last-of-type.nav-sns-link');
+            if (e.shiftKey && document.activeElement === first) {
                 e.preventDefault();
-                e.stopPropagation(); // initHamburgerMenu() 側へのバブリングも防ぐ
-                item.classList.add('active');
-                // 他のドロップダウンを閉じる
-                dropdownItems.forEach(other => {
-                    if (other !== item) other.classList.remove('active');
-                });
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
             }
-            // 2回目クリック（すでに active の時）:
-            // preventDefault も stopPropagation もしないため、ブラウザ標準のリンク遷移が発生する
+        }
+    });
+
+    const groups = [...list.querySelectorAll('.has-dropdown')];
+    function expand(current) {
+        for (const item of groups) {
+            item.querySelector('button').setAttribute('aria-expanded', String(item === current));
+            item.classList.toggle('expanded', item === current);
+        }
+    }
+    groups.forEach((item, i) => {
+        const link = item.querySelector('a');
+        const panel = item.querySelector('.dropdown');
+        panel.id = 'visitor-sub-' + i;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sub-toggle';
+        button.setAttribute('aria-controls', panel.id);
+        button.setAttribute('aria-label', link.textContent + 'のサブメニュー');
+        button.setAttribute('aria-expanded','false');
+        button.textContent = '▾';
+        link.after(button);
+        button.addEventListener('click', () => expand(item.classList.contains('expanded') ? null : item));
+        item.addEventListener('pointerenter', e => {
+            if (e.pointerType === 'mouse' && !list.querySelector('.dropdown:focus-within')) expand(item);
+        });
+        item.addEventListener('pointerleave', () => {
+            if (!item.matches(':focus-within') && item.classList.contains('expanded')) expand(null);
+        });
+        item.addEventListener('focusout', e => {
+            if (!item.contains(e.relatedTarget) && item.classList.contains('expanded')) expand(null);
         });
     });
-
-    // ページ上の他の場所をタップしたらすべて閉じる
-    document.addEventListener('click', (e) => {
-        if (!e.target.closest('.nav-item.has-dropdown')) {
-            dropdownItems.forEach(item => item.classList.remove('active'));
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.has-dropdown')) expand(null);
+    });
+    list.addEventListener('keydown', e => {
+        const group = e.target.closest('.expanded');
+        if (e.key === 'Escape' && group) {
+            e.stopPropagation();
+            expand(null);
+            group.querySelector('button').focus();
         }
     });
 
-    // リサイズ時にドロップダウン状態をリセット（タッチデバイスでなくなった場合）
+    // Measure the intrinsic desktop row even when the compact menu is selected.
+    function fit() {
+        // Opening the dialog hides the scrollbar, temporarily widening the header.
+        if (menu.open) return;
+        const padding = parseFloat(getComputedStyle(bar).paddingLeft);
+        const compact = innerWidth <= 768 ||
+            logo.offsetWidth + list.scrollWidth + 2 * padding + 24 > bar.clientWidth;
+        if (compact === bar.classList.contains('compact')) return;
+        const move = list.contains(document.activeElement) || toggle === document.activeElement;
+        bar.classList.toggle('compact', compact);
+        closeMenu();
+        expand(null);
+        if (move) (compact ? toggle : logo).focus();
+    }
+    let width = innerWidth;
     window.addEventListener('resize', () => {
-        if (!isTouchDevice()) {
-            dropdownItems.forEach(item => item.classList.remove('active'));
+        if (width !== innerWidth) {
+            width = innerWidth;
+            closeMenu();
+            if (list.querySelector('.dropdown:focus-within')) list.querySelector('.expanded button')?.focus();
+            expand(null);
         }
+        fit();
     });
+    const observer = new ResizeObserver(fit);
+    [bar, logo, list].forEach(el => observer.observe(el));
+    window.addEventListener('pagehide', closeMenu);
+    fit();
 }
 
-/**
- * アコーディオン（FAQ）
- */
 function initAccordion() {
     const accordionHeaders = document.querySelectorAll('.accordion-header');
 
@@ -313,7 +220,7 @@ function initModal() {
     if (!modal) return;
 
     // ギャラリーアイテムやマップ画像のクリック
-    document.querySelectorAll('[data-modal-src], .gallery-item img, .map-image').forEach(el => {
+    document.querySelectorAll('.gallery-item img, .map-image').forEach(el => {
         el.addEventListener('click', () => {
             const src = el.dataset.modalSrc || el.src;
             if (modalImg) modalImg.src = src;
@@ -358,166 +265,189 @@ function initGalleryTabs() {
     });
 }
 
-/**
- * 新着ニュースを読み込み・表示（トップページ用）
- */
-async function loadNewsData() {
-    const newsList = document.querySelector('#news-list');
-    if (!newsList) return;
+// ニュースの旧形式は date のみ。新規登録は publishedAt (+09:00) を使用。
+const newsSlug = value => typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+const newsUrl = slug => '/news/detail.html?' + new URLSearchParams({ slug });
+const japanDay = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
 
-    try {
-        const response = await fetch('../data/news.json');
-        if (!response.ok) {
-            const fallbackResponse = await fetch('./data/news.json');
-            if (!fallbackResponse.ok) throw new Error('News data not found');
-            const news = await fallbackResponse.json();
-            return processNews(newsList, news);
-        }
-        const news = await response.json();
-        return processNews(newsList, news);
-
-    } catch (error) {
-        console.warn('ニュースデータの読み込みに失敗しました:', error);
-        newsList.innerHTML = '<p class="text-center" style="padding: 1rem; color: #666;">ニュース情報を読み込み中...</p>';
-    }
-
-    function processNews(newsList, news) {
-        // ピン留め優先、その後日付降順でソート
-        const sortedNews = news.sort((a, b) => {
-            if (a.pinned && !b.pinned) return -1;
-            if (!a.pinned && b.pinned) return 1;
-            return new Date(b.date) - new Date(a.date);
-        });
-
-        // 表示件数は最大5件
-        const displayCount = 5;
-        const displayNews = sortedNews.slice(0, displayCount);
-
-        newsList.innerHTML = displayNews.map(item => `
-            <a href="/news/?slug=${item.slug}" class="news-item ${item.pinned ? 'pinned' : ''}">
-                <span class="news-date">${formatDate(item.date)}</span>
-                <span class="news-category cat-${item.category}">${getCategoryLabel(item.category)}</span>
-                <span class="news-item-title">${item.title}</span>
-            </a>
-        `).join('');
-    }
+function newsTime(value) {
+    if (typeof value !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?\+09:00$/.test(value)) return NaN;
+    const ms = Date.parse(value);
+    return Number.isFinite(ms) && japanDay(ms) === value.slice(0, 10) ? ms : NaN;
 }
 
-/**
- * ニュース詳細ページ
- */
-async function initNewsDetail() {
-    const detailContainer = document.querySelector('#news-detail');
-    if (!detailContainer) return;
+function prepareNews(rows) {
+    if (!Array.isArray(rows)) throw new TypeError('Invalid news data');
+    const counts = new Map();
+    for (const row of rows) counts.set(row?.slug, (counts.get(row?.slug) || 0) + 1);
+    const articles = [];
+    rows.forEach((row, index) => {
+        const reject = reason => console.warn('ニュース入力エラー', index + 1, reason);
+        if (!newsSlug(row?.slug) || counts.get(row.slug) !== 1) return reject('slug不正・重複');
+        if (typeof row.title !== 'string' || !row.title.trim()) return reject('タイトル未設定');
+        const legacy = !Object.hasOwn(row, 'publishedAt');
+        const published = newsTime(legacy && typeof row.date === 'string'
+            ? row.date + 'T00:00:00+09:00' : row.publishedAt);
+        if (!Number.isFinite(published) || (row.date !== undefined && row.date !== japanDay(published))) {
+            return reject('公開日不正');
+        }
+        const start = row.pinStartAt === undefined ? published : newsTime(row.pinStartAt);
+        const end = legacy && row.pinEndAt === undefined ? Infinity : newsTime(row.pinEndAt);
+        let eligible = row.pinned === true;
+        if (eligible && !(start < end && published < end)) {
+            reject('固定期間不正・終了未設定');
+            eligible = false;
+        }
+        articles.push({ ...row, published, start, end, eligible });
+    });
+    return articles.sort((a, b) => b.published - a.published);
+}
 
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get('slug');
+function selectNews(articles, now) {
+    const all = articles.filter(item => item.published <= now);
+    const pins = all.filter(item => item.eligible && item.start <= now && now < item.end).slice(0, 2);
+    const top = [...pins, ...all.filter(item => !pins.includes(item))].slice(0, 5);
+    return { all, pins, top };
+}
 
-    if (!slug) {
-        detailContainer.innerHTML = '<p>ニュースが見つかりません。</p>';
+function newsElement(tag, className, text) {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+
+function newsMeta(item) {
+    const category = ['event', 'ticket', 'shop', 'info'].includes(item.category) ? item.category : 'info';
+    const date = japanDay(item.published);
+    const time = newsElement('time', 'news-date', date.replaceAll('-', '.'));
+    time.dateTime = date;
+    return [time, newsElement('span', 'news-category cat-' + category, getCategoryLabel(category))];
+}
+
+function newsLink(item, fixed) {
+    const link = newsElement('a', fixed ? 'news-item pinned' : 'news-item');
+    link.href = newsUrl(item.slug);
+    link.append(...newsMeta(item), newsElement('span', 'news-item-title', item.title));
+    return link;
+}
+
+// 元のノードや属性を移植せず、記事に必要な要素だけを作り直す。
+function newsBody(content) {
+    const body = newsElement('div', 'news-detail-body');
+    const template = document.createElement('template');
+    template.innerHTML = typeof content === 'string' ? content : '';
+    function copy(parent, target, depth) {
+        if (depth > 32) return;
+        for (const node of parent.childNodes) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                target.append(node.data);
+                continue;
+            }
+            const tag = node.localName;
+            if (!['p', 'br', 'a', 'img', 'strong', 'em'].includes(tag)) continue;
+            const el = document.createElement(tag);
+            if (tag === 'a' || tag === 'img') {
+                const raw = node.getAttribute(tag === 'a' ? 'href' : 'src') || '';
+                let url;
+                try {
+                    if (/^(?:\/(?!\/)|https:\/\/)/i.test(raw) && !/[\\\s\u0000-\u001f]/.test(raw)) {
+                        url = new URL(raw, location.origin);
+                    }
+                } catch { /* 無効な参照は採用しない */ }
+                const local = url?.origin === location.origin;
+                if (tag === 'img') {
+                    if (!local || !/^\/(?:assets\/img|image)\/[\w./-]+\.(?:webp|png|jpe?g|gif)$/i.test(url.pathname)) continue;
+                    el.alt = node.getAttribute('alt') || '';
+                    el.src = url.href;
+                } else {
+                    if (!url || url.username || url.password || (!local && url.protocol !== 'https:')) {
+                        target.append(node.textContent);
+                        continue;
+                    }
+                    el.href = raw;
+                    if (node.getAttribute('target') === '_blank') {
+                        el.target = '_blank';
+                        el.rel = 'noopener noreferrer';
+                    }
+                }
+            }
+            copy(node, el, depth + 1);
+            target.append(el);
+        }
+    }
+    copy(template.content, body, 0);
+    if (!body.hasChildNodes()) body.textContent = '詳細情報は準備中です。';
+    return body;
+}
+
+function renderNewsDetail(container, item) {
+    if (!item) {
+        container.textContent = 'ニュースが見つかりません。';
+        return;
+    }
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = new URL(newsUrl(item.slug), 'https://beerexpo-iwaki.jp').href;
+    document.head.append(canonical);
+    document.title = item.title + ' | ビア博いわき';
+    const crumb = document.getElementById('breadcrumb-title');
+    if (crumb) crumb.textContent = item.title;
+    const header = newsElement('header', 'news-detail-header');
+    const meta = newsElement('div', 'news-detail-meta');
+    meta.append(...newsMeta(item));
+    header.append(meta, newsElement('h1', 'news-detail-title', item.title));
+    container.replaceChildren(header, newsBody(item.content));
+}
+
+async function initNews() {
+    const container = document.querySelector('#news-list, #news-all-list, #news-detail');
+    if (!container) return;
+    const params = new URLSearchParams(location.search).getAll('slug');
+    const slug = params.length === 1 && newsSlug(params[0]) ? params[0] : '';
+    if (container.id === 'news-all-list' && params.length) {
+        location.replace(newsUrl(slug));
+        return;
+    }
+    const detail = container.id === 'news-detail';
+    if (detail && !slug) return renderNewsDetail(container, null);
+
+    let articles;
+    try {
+        const response = await fetch('/data/news.json');
+        if (!response.ok) throw new Error('News HTTP ' + response.status);
+        articles = prepareNews(await response.json());
+    } catch {
+        container.textContent = 'ニュースを読み込めませんでした。時間をおいて再度お試しください。';
         return;
     }
 
-    try {
-        const response = await fetch('../data/news.json');
-        if (!response.ok) {
-            const fallbackResponse = await fetch('./data/news.json');
-            if (!fallbackResponse.ok) throw new Error('News data not found');
-            const news = await fallbackResponse.json();
-            return processNewsDetail(detailContainer, news, slug);
+    let timer;
+    function refresh() {
+        clearTimeout(timer);
+        const now = Date.now();
+        const { all, pins, top } = selectNews(articles, now);
+        if (detail) {
+            renderNewsDetail(container, all.find(item => item.slug === slug));
+        } else {
+            const rows = container.id === 'news-list' ? top : all;
+            container.replaceChildren(...rows.map(item => newsLink(item, pins.includes(item))));
+            if (!rows.length) container.textContent = '現在、掲載中のニュースはありません。';
         }
-        const news = await response.json();
-        return processNewsDetail(detailContainer, news, slug);
-
-    } catch (error) {
-        console.error('ニュース詳細の読み込みに失敗しました:', error);
-        detailContainer.innerHTML = '<p>ニュースの読み込みに失敗しました。</p>';
-    }
-
-    function processNewsDetail(detailContainer, news, slug) {
-        const item = news.find(n => n.slug === slug);
-        if (!item) {
-            detailContainer.innerHTML = '<p>ニュースが見つかりません。</p>';
-            return;
+        let next = Infinity;
+        for (const item of articles) {
+            for (const time of [item.published, item.start, item.end]) {
+                if (time > now && time < next) next = time;
+            }
         }
-
-        document.title = `${item.title} | ビア博いわき`;
-
-        detailContainer.innerHTML = `
-            <article class="news-detail">
-                <header class="news-detail-header">
-                    <div class="news-detail-meta">
-                        <span class="news-date">${formatDate(item.date)}</span>
-                        <span class="news-category cat-${item.category}">${getCategoryLabel(item.category)}</span>
-                    </div>
-                    <h1 class="news-detail-title">${item.title}</h1>
-                </header>
-                <div class="news-detail-body">
-                    ${item.content || '<p>詳細情報は準備中です。</p>'}
-                </div>
-                <div style="margin-top: 2rem; text-align: center;">
-                    <a href="/news/" class="btn btn-secondary">← ニュース一覧へ戻る</a>
-                </div>
-            </article>
-        `;
+        if (Number.isFinite(next)) timer = setTimeout(refresh, Math.min(next - now, 2147483647));
     }
+    refresh();
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 }
 
-/**
- * ニュース一覧ページ
- */
-async function loadNewsList() {
-    const listContainer = document.querySelector('#news-all-list');
-    if (!listContainer) return;
-
-    try {
-        const response = await fetch('../data/news.json');
-        if (!response.ok) {
-            const fallbackResponse = await fetch('./data/news.json');
-            if (!fallbackResponse.ok) throw new Error('News data not found');
-            const news = await fallbackResponse.json();
-            return processNewsList(listContainer, news);
-        }
-        const news = await response.json();
-        return processNewsList(listContainer, news);
-
-    } catch (error) {
-        console.error('ニュース一覧の読み込みに失敗しました:', error);
-        listContainer.innerHTML = '<p>ニュースの読み込みに失敗しました。</p>';
-    }
-
-    function processNewsList(listContainer, news) {
-        const sortedNews = news.sort((a, b) => {
-            if (a.pinned && !b.pinned) return -1;
-            if (!a.pinned && b.pinned) return 1;
-            return new Date(b.date) - new Date(a.date);
-        });
-
-        listContainer.innerHTML = sortedNews.map(item => {
-            const isTarget = item.pinned === true;
-            const newsItemHtml = `
-                <a href="/news/?slug=${item.slug}" class="news-item ${item.pinned ? 'pinned' : ''}" ${isTarget ? 'style="border-bottom: none; padding-bottom: 0.5rem;"' : ''}>
-                    <span class="news-date">${formatDate(item.date)}</span>
-                    <span class="news-category cat-${item.category}">${getCategoryLabel(item.category)}</span>
-                    <span class="news-item-title">${item.title}</span>
-                </a>
-                ${isTarget ? `<div class="news-content-inline" style="padding: 0 var(--spacing-md) 1rem 110px; border-bottom: 1px solid var(--color-border);">${item.content}</div>` : ''}
-            `;
-            return isTarget ? `<div class="news-item-wrapper">${newsItemHtml}</div>` : newsItemHtml;
-        }).join('');
-    }
-}
-
-/**
- * 日付フォーマット
- */
-function formatDate(dateStr) {
-    const date = new Date(dateStr);
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, '0');
-    const d = String(date.getDate()).padStart(2, '0');
-    return `${y}.${m}.${d}`;
-}
 
 /**
  * カテゴリラベル

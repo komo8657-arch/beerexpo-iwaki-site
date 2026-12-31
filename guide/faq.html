@@ -4,14 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="ビア博いわきのよくあるご質問">
-    <title>よくある質問 | ビア博いわき 2026</title>
+    <meta name="description" content="@@event.compact@@開催時のよくあるご質問です。開催は@@event.status@@。">
+    <title>よくある質問 | @@event.name@@</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet">
+
   <script type="module" src="/src/js/main.js"></script>
   <link rel="stylesheet" href="/src/css/style.css">
+    <meta name="event-contact" content="@@event.contact@@">
 </head>
 
 <body>
@@ -21,36 +23,7 @@
             <a href="/" class="logo"><span class="logo-text">🍺 ビア博いわき</span></a>
             <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
             <nav class="nav">
-                <ul class="nav-list">
-                    <li class="nav-item has-dropdown">
-                        <a href="/about/" class="nav-link">ビア博とは</a>
-                        <ul class="dropdown">
-                            <li><a href="/about/" class="dropdown-link">ビア博いわきって？</a></li>
-                            <li><a href="/about/outline.html" class="dropdown-link">開催概要</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item has-dropdown">
-                        <a href="/guide/" class="nav-link">ご利用ガイド</a>
-                        <ul class="dropdown">
-                            <li><a href="/guide/" class="dropdown-link">初めての方へ</a></li>
-                            <li><a href="/guide/faq.html" class="dropdown-link">よくある質問</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item"><a href="/ticket/" class="nav-link">チケットについて</a></li>
-                    <li class="nav-item"><a href="/access/" class="nav-link">アクセス</a></li>
-                    <li class="nav-item"><a href="/timetable/" class="nav-link">タイムテーブル</a></li>
-                    <li class="nav-item has-dropdown">
-                        <a href="/exhibitors/" class="nav-link">出店情報</a>
-                        <ul class="dropdown">
-                            <li><a href="/exhibitors/" class="dropdown-link">出店情報トップ</a></li>
-                            <li><a href="/exhibitors/shops.html" class="dropdown-link">ショップ一覧</a></li>
-                            <li><a href="/exhibitors/beers.html" class="dropdown-link">ビール一覧</a></li>
-                            <li><a href="/exhibitors/foods.html" class="dropdown-link">フード一覧</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item"><a href="/gallery/" class="nav-link">ギャラリー</a></li>
-                    <li class="nav-item"><a href="/news/" class="nav-link">ニュース</a></li>
-                </ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -73,12 +46,20 @@
         </div>
         <section class="section">
             <div class="container">
+                <aside class="step-card" aria-label="開催状況のお知らせ">
+                    <p class="step-heading">@@event.notice@@</p>
+                    <p class="step-body">以下はビア博いわき2026開催時のご案内です。<br>開催内容やチケットの販売条件は、次回開催時に変更となる場合があります。@@event.guideConditions@@</p>@@event.sales@@
+                </aside>
+                <nav aria-label="よく確認される項目" style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <a class="btn btn-secondary" href="#weather">雨天時</a>
+                    <a class="btn btn-secondary" href="#facilities">駐車場・トイレ</a>
+                </nav>
                 <div class="card">
                     <h2 class="section-title">チケット・参加について</h2>
                     <div>
                         <p><strong>Q. 入場料はかかりますか？</strong></p>
-                        <p>A. ご参加には参加パスの購入が必要です（未成年の方は不要）。</p>
-                        <p>なお、フードや物販は各ブースでの個別精算となります。</p>
+                        <p>A. ご参加には参加パスの購入が必要でした（未成年の方は不要）。</p>
+                        <p>なお、フードや物販は各ブースでの個別精算でした。</p>
                     </div>
                     <br>
                     <div>
@@ -93,9 +74,9 @@
                     </div>
                     <br>
                     <div>
-                        <p><strong>Q. 前売りの参加パスチケットが届きません。どうすれば良いですか？</strong></p>
-                        <p>A. 前売りの参加パスチケットは、事前発送を行っておりません。</p>
-                        <p>当日は入場受付にて、ご購入時の確認メール（注文完了メール）およびお名前・電話番号を確認のうえ、参加パスとお引き換えいたします。</p>
+                        <p><strong>Q. 前売りの参加パスはどのように引き換える方式でしたか？</strong></p>
+                        <p>A. 前売りの参加パスチケットは、事前発送を行っておりませんでした。</p>
+                        <p>当日は入場受付にて、ご購入時の確認メール（注文完了メール）およびお名前・電話番号を確認のうえ、参加パスとお引き換えする方式でした。</p>
                     </div>
                 </div>
                 <br>
@@ -130,13 +111,13 @@
                     <br>
                     <div>
                         <p><strong>Q. 喫煙所はありますか？</strong></p>
-                        <p>A. 公園内は禁煙となっております。公園外に特設の喫煙所を設置予定ですので、そちらをご利用ください。</p>
+                        <p>A. 2026年は公園内を禁煙とし、公園外に特設喫煙所を設ける予定とご案内しました。</p>
                     </div>
                 </div>
                 <br>
 
                 <div class="card">
-                    <h2 class="section-title">アクセス・設備</h2>
+                    <h2 class="section-title" id="facilities" tabindex="-1" style="scroll-margin-top: calc(var(--header-height) + 1rem);">アクセス・設備</h2>
                     <div>
                         <p><strong>Q. 駐車場はありますか？</strong></p>
                         <p>A. 専用駐車場のご用意はございません。近隣の公共駐車場・コインパーキング、または公共交通機関をご利用ください。</p>
@@ -144,17 +125,17 @@
                     <br>
                     <div>
                         <p><strong>Q. トイレはありますか？</strong></p>
-                        <p>A. 公園内の施設（館内トイレ）をご利用いただけます。利用ルール・マナーを守ってご使用ください。</p>
+                        <p>A. 2026年はアリオス館内のトイレをご案内しました。</p>
                     </div>
                 </div>
                 <br>
 
                 <div class="card">
-                    <h2 class="section-title">来場について</h2>
+                    <h2 class="section-title" id="weather" tabindex="-1" style="scroll-margin-top: calc(var(--header-height) + 1rem);">来場について</h2>
                     <div>
                         <p><strong>Q. 雨天の場合は開催されますか？</strong></p>
-                        <p>A. 小雨の場合は決行いたしますが、荒天時は中止となる場合がございます。</p>
-                        <p>開催可否は公式サイトおよびSNSにてお知らせいたします。</p>
+                        <p>A. 2026年は小雨決行、荒天時は中止の可能性があるとご案内しました。</p>
+                        <p>開催可否のお知らせは公式サイトとSNSをご確認ください。</p>
                     </div>
                     <br>
                     <div>
@@ -174,7 +155,7 @@
                     <h2 class="section-title">その他</h2>
                     <div>
                         <p><strong>Q. 落とし物はどこに問い合わせればいいですか？</strong></p>
-                        <p>A. 当日は本部テントにて承っております。後日のお問い合わせは、公式サイトのお問い合わせフォームよりご連絡ください。</p>
+                        <p>A. 当日は本部テントが窓口でした。開催後は<a href="@@event.contact@@" style="color: var(--color-secondary); text-decoration: underline;">お問い合わせフォームのご案内</a>をご覧ください。</p>
                     </div>
                 </div>
             </div>
@@ -200,10 +181,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -211,7 +189,8 @@
             </div>
         </div>
     </footer>
-
+
+
 </body>
 
 </html>
