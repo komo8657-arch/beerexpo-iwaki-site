@@ -1,3 +1,4 @@
+import {renderTimetable} from './timetable.mjs'
 import {checkPaths,checkOutput} from './public-paths.mjs'
 import fs from 'node:fs'
 import { resolve, relative, sep } from 'node:path'
@@ -65,7 +66,7 @@ function fields(e,interrupted){
     description:name+'は、全国のブルワリーから取り寄せたクラフトビールをタイムテーブル形式で提供するビアフェスです。'+summary}
 }
 
-export function eventHtml(){
+export function eventHtml(board){
   let root, snapshot, sales, source, config, out
   return {
     name:'static-event',
@@ -120,6 +121,7 @@ export function eventHtml(){
         }
         if(!fs.statSync(dir).isFile()) throw Error('画像ではありません')
       }
+      html=renderTimetable(html,e,board)
       const interrupted=e.status==='live'&&(data.emergencyStop||data.alerts.some(a=>a.action==='weather'))
       const values={...fields(e,interrupted),sales:current.slot}
       // The 2026 map, directions and artwork are not templates for another event.

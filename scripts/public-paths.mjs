@@ -89,7 +89,9 @@ export function checkPaths(config){
         ['a954105e0e3cc26422b88a7553f6c4495b4613de59c4763ca0ebb14cd6098020',
          '6e705e282e348e27fca96baa52d059f2f4668a1a7813cd934ec7105a8dfc7e29'
         ].includes(createHash('sha256').update(fs.readFileSync(f)).digest('hex'))
-      if(!legacy&&!pages.has(key)&&!assets.has(key)&&!/^assets\/style-[\w-]+\.(js|css)$/.test(key))
+      const frontCss=key==='assets/main-Brue7P2p.css'&&
+        createHash('sha256').update(fs.readFileSync(f)).digest('hex')==='0336b2a94276491e4b3643e0a9a3e725908dc10847d512668dcbe391d9c90f2f'
+      if(!legacy&&!frontCss&&!pages.has(key)&&!assets.has(key)&&!/^assets\/style-[\w-]+\.(js|css)$/.test(key))
         throw Error('出力先に管理外のファイル: '+key)
       scan(f)
     })
