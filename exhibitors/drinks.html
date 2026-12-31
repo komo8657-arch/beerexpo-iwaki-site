@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@@event.compact@@で提供予定のレギュラードリンクメニュー一覧。ビール、サワー、ハイボール、ワイン、チューハイ、ノンアルコールなど。">
+    <meta name="description" content="ビア博いわき2026。定番・限定BARのドリンク一覧。ノンアルコールやキッズサイズのメニューも掲載しています。">
     <title>ドリンク一覧 | @@event.name@@</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +22,7 @@
             <a href="/" class="logo"><span class="logo-text">🍺 ビア博いわき</span></a>
             <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
             <nav class="nav">
-                <ul class="nav-list">
-                </ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -32,13 +31,13 @@
         <div class="page-header">
             <div class="container">
                 <h1 class="page-title">ドリンク一覧</h1>
-                <p class="page-subtitle">レギュラードリンクメニュー</p>
+                <p class="page-subtitle">定番・限定BARメニュー</p>
             </div>
         </div>
         <div class="container">
             <nav class="breadcrumb">
                 <a href="/">ホーム</a><span class="breadcrumb-separator">›</span>
-                <a href="/exhibitors/">出店情報</a><span class="breadcrumb-separator">›</span>
+                <a href="/exhibitors.html">出店情報</a><span class="breadcrumb-separator">›</span>
                 <span>ドリンク一覧</span>
             </nav>
         </div>
@@ -47,13 +46,15 @@
             <div class="container">
                 <h2 class="section-title">ドリンク一覧</h2>
                 <p style="text-align: center; color: var(--color-text-light); margin-bottom: 2.5rem; line-height: 1.8;">
-                    画像をタップすると拡大表示できます。
+                    2026年のメニューです。画像を選ぶと拡大できます。
                 </p>
 
                 <div style="max-width: 800px; margin: 0 auto;">
                     <div style="margin-bottom: var(--spacing-xl); padding: var(--spacing-md) 1.5rem; background-color: #f8fafc; border-radius: var(--radius-md);">
                         <h2 style="font-size: 1.5rem; color: var(--color-secondary); margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">
                             定番BARメニュー</h2>
+                        <p><strong>ノンアルコール 各500円・キッズサイズ 各300円（税込）</strong><br>
+                            コカ・コーラ、ジンジャーエール、りんごジュース、JAトマトジュース、濃い緑茶、ジャスミンティー、アイスティー、烏龍茶。キッズサイズは小カップ・蓋・ストロー付きです。</p>
                         <div style="text-align: center; padding: var(--spacing-sm) 0;">
                             <img src="/assets/img/drinks/bar-menu-regular.webp" alt="定番BARメニュー" 
                                 data-modal-src="/assets/img/drinks/bar-menu-regular.webp"
@@ -64,6 +65,7 @@
                     <div style="margin-bottom: var(--spacing-xl); padding: var(--spacing-md) 1.5rem; background-color: #f8fafc; border-radius: var(--radius-md);">
                         <h2 style="font-size: 1.5rem; color: var(--color-secondary); margin-bottom: 1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">
                             限定BARメニュー</h2>
+                        <p>固有種蒸留酒ソーダ割りは900円、樽生シードル・どぶろく・クラフトサケは各800円（税込）。参加パス購入時のドリンクチケットは対象外でした。</p>
                         <div style="text-align: center; padding: var(--spacing-sm) 0;">
                             <img src="/assets/img/drinks/bar-menu-limited.webp" alt="限定BARメニュー" 
                                 data-modal-src="/assets/img/drinks/bar-menu-limited.webp"
@@ -94,10 +96,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">

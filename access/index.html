@@ -23,9 +23,7 @@
             <a href="/" class="logo"><span class="logo-text">🍺 ビア博いわき</span></a>
             <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
             <nav class="nav">
-                <ul class="nav-list">
-                    <!-- main.js で動的に生成されます -->
-                </ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -35,15 +33,14 @@
         <div class="page-header">
             <div class="container">
                 <h1 class="page-title">アクセス</h1>
-                <p class="page-subtitle">地図・アクセス方法</p>
+                <p class="page-subtitle">@@event.notice@@</p>
             </div>
         </div>
 
         <div class="container">
             <nav class="breadcrumb">
                 <a href="/">ホーム</a><span class="breadcrumb-separator">›</span>
-                <a href="/access/">アクセス</a><span class="breadcrumb-separator">›</span>
-                <span>地図・アクセス方法</span>
+                <span>アクセス</span>
             </nav>
         </div>
 
@@ -77,23 +74,6 @@
 
                 <!--venue-2026--><!-- アクセス手段カード -->
                 <div class="grid grid-2">
-                    <!-- 車でのアクセス -->
-                    <div class="card">
-                        <div class="card-body">
-                            <h3 class="card-title">🚗 自家用車でお越しの方</h3>
-                            <p class="card-meta">常磐自動車道「いわき中央IC」より 約15分</p>
-                            <p class="card-text">
-                                国道49号線を市街地へ進み、@@event.venue@@方面へお越しください。<br>
-                                <span style="color: var(--color-primary); font-size: 0.9em; font-weight: bold;">
-                                    ※ 周辺道路はイベント時に混雑が予想されますので、余裕をもってご出発ください。
-                                </span>
-                            </p>
-                            <div style="margin-top: 1rem;">
-                                <a href="/access/parking.html" class="btn" style="width: 100%;">🅿️ 駐車場のご案内はこちら</a>
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- 徒歩でのアクセス -->
                     <div class="card">
                         <div class="card-body">
@@ -106,6 +86,23 @@
                             <p class="card-text">
                                 いわき駅南口を出て駅前大通りを直進し、@@event.venue@@方面へお進みください。
                             </p>
+                        </div>
+                    </div>
+
+                    <!-- 車でのアクセス -->
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="card-title">🚗 自家用車でお越しの方</h3>
+                            <p class="card-meta">常磐自動車道「いわき中央IC」より 約15分</p>
+                            <p class="card-text">
+                                国道49号線を市街地へ進み、@@event.venue@@方面へお越しください。<br>
+                                <span style="color: var(--color-secondary); font-size: 0.9em; font-weight: bold;">
+                                    ※ 周辺道路はイベント時に混雑が予想されますので、余裕をもってご出発ください。
+                                </span>
+                            </p>
+                            <div style="margin-top: 1rem;">
+                                <a href="/access/parking" class="btn btn-secondary" style="width: 100%;">🅿️ 駐車場のご案内はこちら</a>
+                            </div>
                         </div>
                     </div>
 
@@ -127,21 +124,22 @@
                 <div style="margin-top: var(--spacing-xl);">
                     <h3 class="section-title">Google Maps</h3>
                     <div style="width: 100%; height: 400px; border-radius: var(--radius-md); overflow: hidden;">
-                        <iframe
+                        <iframe title="@@event.venue@@周辺の地図"
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3184.8210452377313!2d140.8920953152964!3d37.04358897989938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6021113b5e1286b7%3A0xc3b5e4062a4a3cf7!2z5bmz5Lit5aSu5YWs5ZyS!5e0!3m2!1sja!2sjp!4v1684481555555!5m2!1sja!2sjp"
                             width="100%" height="100%" style="border: 0;" allowfullscreen="" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
+                <!--end-venue-->
             </div>
-        <!--end-venue--></section>
+        </section>
 
         <!-- 注意事項アラート -->
         <section class="section" style="padding-top: 0;">
             <div class="container">
                 <div
                     style="background-color: #fff3cd; color: #856404; padding: var(--spacing-md); border-left: 4px solid #ffeeba; border-radius: var(--radius-sm);">
-                    <h4 style="margin-bottom: 0.5rem;">⚠ ご来場に関するお願い</h4>
+                    <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem;">⚠ ご来場に関するお願い</h2>
                     <ul style="margin: 0; padding-left: 1.5rem; font-size: 0.95rem;">
                         <li>イベント当日は公共交通機関またはタクシーのご利用を推奨します。</li>
                         <li><strong>飲酒運転は法律で禁止されています。運転される方への酒類の提供はお断りします。</strong>お酒を飲まれる方は、運転代行や公共交通機関をご利用ください。</li>
@@ -173,10 +171,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">

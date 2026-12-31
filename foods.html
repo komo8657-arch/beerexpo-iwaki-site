@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@@event.compact@@ フード・ドリンク一覧。ビールに合う絶品グルメ情報をチェック。">
+    <meta name="description" content="ビア博いわき2026。飲食店の出店日とドリンクメニューをご案内します。">
     <title>フード・ドリンク一覧 | @@event.name@@</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet">
+
   <script type="module" src="/src/js/main.js"></script>
   <link rel="stylesheet" href="/src/css/style.css">
     <meta name="event-contact" content="@@event.contact@@">
@@ -19,7 +20,7 @@
     <!-- ヘッダー -->
     <header class="header">
         <div class="header-inner">
-            <a href="index.html" class="logo">
+            <a href="/" class="logo">
                 <span class="logo-text">🍺 ビア博いわき</span>
             </a>
             <nav class="nav">
@@ -28,37 +29,7 @@
                     <span></span>
                     <span></span>
                 </button>
-                <ul class="nav-list">
-                    <li class="nav-item">
-                        <a href="outline.html" class="nav-link">開催概要</a>
-                    </li>
-                    <li class="nav-item has-dropdown">
-                        <a href="exhibitors.html" class="nav-link">出店情報</a>
-                        <ul class="dropdown">
-                            <li><a href="exhibitors.html" class="dropdown-link">出店情報トップ</a></li>
-                            <li><a href="shops.html" class="dropdown-link">ショップ一覧</a></li>
-                            <li><a href="beers.html" class="dropdown-link">ビール一覧</a></li>
-                            <li><a href="/exhibitors/foods.html" class="dropdown-link">フード一覧</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/ticket/" class="nav-link">チケットについて</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="access.html" class="nav-link">会場マップ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="faq.html" class="nav-link">FAQ</a>
-                    </li>
-                    <li class="nav-item has-dropdown">
-                        <a href="#" class="nav-link">ガイドメニュー</a>
-                        <ul class="dropdown">
-                            <li><a href="about.html" class="dropdown-link">ビア博いわきって？</a></li>
-                            <li><a href="gallery.html" class="dropdown-link">ギャラリー</a></li>
-                            <li><a href="topics.html" class="dropdown-link">トピックス</a></li>
-                        </ul>
-                    </li>
-                </ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -77,11 +48,10 @@
         <section class="section">
             <div class="container">
                 <div
-                    style="background-color: var(--color-card-bg); padding: 4rem 2rem; border-radius: var(--radius-lg); text-align: center;">
-                    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">近日公開</h2>
+                    style="background-color: var(--color-card-bg); padding: 2rem 1rem; border-radius: var(--radius-lg); text-align: center;">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">2026年の開催は終了しました</h2>
                     <p style="color: var(--color-text-light); line-height: 1.8;">
-                        出店予定のフード・ドリンク情報は現在準備中です。<br>
-                        確定次第、こちらのページで公開いたしますので今しばらくお待ちください。
+                        飲食店の出店日とドリンクメニューをご案内します。
                     </p>
                 </div>
             </div>
@@ -92,8 +62,8 @@
             <div class="container" style="text-align: center;">
                 <h2 class="section-title">関連ページ</h2>
                 <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-                    <a href="shops.html" class="btn btn-primary">ショップ一覧を見る</a>
-                    <a href="beers.html" class="btn btn-secondary">ビール一覧を見る</a>
+                    <a href="/exhibitors/foods" class="btn btn-primary">フード</a>
+                    <a href="/exhibitors/drinks" class="btn btn-primary">ドリンク</a>
                 </div>
             </div>
         </section>
@@ -118,10 +88,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -129,7 +96,8 @@
             </div>
         </div>
     </footer>
-
+
+
 </body>
 
 </html>

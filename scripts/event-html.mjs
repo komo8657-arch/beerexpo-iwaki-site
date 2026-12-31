@@ -1,3 +1,4 @@
+import {siteShell} from './site-shell.mjs'
 import {renderTimetable} from './timetable.mjs'
 import {checkPaths,checkOutput} from './public-paths.mjs'
 import fs from 'node:fs'
@@ -121,6 +122,7 @@ export function eventHtml(board){
         }
         if(!fs.statSync(dir).isFile()) throw Error('画像ではありません')
       }
+      html=siteShell(html,relative(root,ctx.filename).split(sep).join('/'))
       html=renderTimetable(html,e,board)
       const interrupted=e.status==='live'&&(data.emergencyStop||data.alerts.some(a=>a.action==='weather'))
       const values={...fields(e,interrupted),sales:current.slot}
@@ -138,7 +140,7 @@ export function eventHtml(board){
       if(/@@event|%[A-Z_][A-Z0-9_]*%|<!--end(ed)?-only-->|\b(undefined|null)\b/.test(output.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')))
         throw Error(ctx.path+' 未展開の開催情報')
       if(!current.banner) return output
-      const main='<main class="main">'
+      const main='<main class="main" id="main-content" tabindex="-1">'
       if(output.split(main).length!==2) throw Error(ctx.path+' 告知位置を特定できません')
       return output.replace(main,()=>main+current.banner)
     }}

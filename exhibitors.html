@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="@@event.compact@@の出店情報。全国から集まるブルワリー、ビール、フードの情報をご覧いただけます。">
+    <meta name="description" content="ビア博いわき2026。提供ブルワリー、飲食店の出店日、ドリンクメニューをご覧いただけます。">
     <title>出店情報 | @@event.name@@</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet">
+
   <script type="module" src="/src/js/main.js"></script>
   <link rel="stylesheet" href="/src/css/style.css">
     <meta name="event-contact" content="@@event.contact@@">
@@ -19,7 +20,7 @@
     <!-- ヘッダー -->
     <header class="header">
         <div class="header-inner">
-            <a href="index.html" class="logo">
+            <a href="/" class="logo">
                 <span class="logo-text">🍺 ビア博いわき</span>
             </a>
             <nav class="nav">
@@ -28,40 +29,7 @@
                     <span></span>
                     <span></span>
                 </button>
-                <ul class="nav-list">
-                    <li class="nav-item">
-                        <a href="outline.html" class="nav-link">開催概要</a>
-                    </li>
-                    <li class="nav-item has-dropdown">
-                        <a href="exhibitors.html" class="nav-link">出店情報</a>
-                        <ul class="dropdown">
-                            <li><a href="exhibitors.html" class="dropdown-link">出店情報トップ</a></li>
-                            <li><a href="shops.html" class="dropdown-link">ショップ一覧</a></li>
-                            <li><a href="beers.html" class="dropdown-link">ビール一覧</a></li>
-                            <li><a href="/exhibitors/foods.html" class="dropdown-link">フード一覧</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item">
-                        <a href="/ticket/" class="nav-link">チケットについて</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="access.html" class="nav-link">会場マップ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="faq.html" class="nav-link">FAQ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="contact/index.html" class="nav-link">お問い合わせ。</a>
-                    </li>
-                    <li class="nav-item has-dropdown">
-                        <a href="#" class="nav-link">ガイドメニュー</a>
-                        <ul class="dropdown">
-                            <li><a href="about.html" class="dropdown-link">ビア博いわきって？</a></li>
-                            <li><a href="gallery.html" class="dropdown-link">ギャラリー</a></li>
-                            <li><a href="topics.html" class="dropdown-link">トピックス</a></li>
-                        </ul>
-                    </li>
-                </ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -80,48 +48,48 @@
         <section class="section">
             <div class="container">
                 <p style="text-align: center; color: var(--color-text-light); margin-bottom: 2rem; font-size: 1.1rem;">
-                    全国から厳選されたブルワリーと絶品フードが集結！
+                    ビア博いわき2026のビール・フード・ドリンクをご紹介します。
                 </p>
 
                 <div class="card-grid">
 
                     <!-- ビール一覧 -->
-                    <a href="/exhibitors/breweries.html" class="card" style="text-decoration: none;">
+                    <a href="/exhibitors/breweries" class="card" style="text-decoration: none;">
                         <div
-                            style="padding: 3rem; text-align: center; background: linear-gradient(135deg, #2c1810 0%, #5a3d2b 100%);">
+                            style="padding: 0.7rem; text-align: center; background: linear-gradient(135deg, #2c1810 0%, #5a3d2b 100%);">
                         </div>
                         <div class="card-body" style="text-align: center;">
-                            <h2 class="card-title" style="font-size: 1.25rem;">ブルワリー一覧</h2>
+                            <h2 class="card-title" style="font-size: 1.25rem;">提供ブルワリー一覧</h2>
                             <p class="card-text">
-                                提供ブルワリー一覧
+                                地域・都道府県別の一覧
                             </p>
                             <span class="btn btn-secondary" style="margin-top: 1rem;">一覧を見る →</span>
                         </div>
                     </a>
 
                     <!-- 出店フード一覧 -->
-                    <a href="/exhibitors/foods.html" class="card" style="text-decoration: none;">
+                    <a href="/exhibitors/foods" class="card" style="text-decoration: none;">
                         <div
-                            style="padding: 3rem; text-align: center; background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);">
+                            style="padding: 0.7rem; text-align: center; background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);">
                         </div>
                         <div class="card-body" style="text-align: center;">
                             <h2 class="card-title" style="font-size: 1.25rem;">出店フード一覧</h2>
                             <p class="card-text">
-                                会場で楽しめる絶品グルメ一覧
+                                飲食テント・キッチンカーの出店日
                             </p>
                             <span class="btn btn-secondary" style="margin-top: 1rem;">一覧を見る →</span>
                         </div>
                     </a>
 
                     <!-- ドリンク一覧 -->
-                    <a href="drinks.html" class="card" style="text-decoration: none;">
+                    <a href="/exhibitors/drinks" class="card" style="text-decoration: none;">
                         <div
-                            style="padding: 3rem; text-align: center; background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);">
+                            style="padding: 0.7rem; text-align: center; background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);">
                         </div>
                         <div class="card-body" style="text-align: center;">
                             <h2 class="card-title" style="font-size: 1.25rem;">ドリンク一覧</h2>
                             <p class="card-text">
-                                会場で楽しめるドリンク一覧
+                                定番・限定メニューとソフトドリンク
                             </p>
                             <span class="btn btn-secondary" style="margin-top: 1rem;">一覧を見る →</span>
                         </div>
@@ -133,28 +101,13 @@
         <!-- 出店についてのお知らせ -->
         <section class="section" style="background: var(--color-card-bg);">
             <div class="container">
-                <h2 class="section-title">出店情報について</h2>
-
+                <h2 class="section-title">ご案内</h2>
                 <div class="info-box">
                     <p style="text-align: center; line-height: 2;">
-                        出店情報は随時更新しています。<br>
-                        最新情報は公式SNSでもお知らせしますので、ぜひフォローしてください。
+                        2026年の開催は終了しました。<br>
+                        ビールは運営が各ブルワリーから樽を買い取り、会場で提供しました。
                     </p>
-                    <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
-                        <a href="#" class="footer-social-link" aria-label="X (Twitter)"
-                            style="background: var(--color-secondary);">𝕏</a>
-                        <a href="#" class="footer-social-link" aria-label="Instagram"
-                            style="background: var(--color-secondary);">📷</a>
-                    </div>
-                </div>
-
-                <div class="notice-box" style="max-width: 700px; margin: 2rem auto 0;">
-                    <h3 class="notice-title">⚠️ ご注意</h3>
-                    <ul class="notice-list">
-                        <li>出店者・提供メニューは変更になる場合があります。</li>
-                        <li>人気銘柄は早期に売り切れとなる場合があります。</li>
-                        <li>アレルゲン情報は参考情報です。詳細は各店舗にお問い合わせください。</li>
-                    </ul>
+                    <p style="text-align: center;"><a href="/news/" style="color: var(--color-secondary); text-decoration: underline;">公式ニュースを見る</a></p>
                 </div>
             </div>
         </section>
@@ -179,10 +132,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -190,7 +140,8 @@
             </div>
         </div>
     </footer>
-
+
+
 </body>
 
 </html>

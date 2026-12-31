@@ -23,7 +23,7 @@
             <a href="/" class="logo"><span class="logo-text"></span></a>
             <button class="hamburger" aria-label="メニュー"><span></span><span></span><span></span></button>
             <nav class="nav">
-                <ul class="nav-list"></ul>
+                <ul class="nav-list"><!--site-nav--></ul>
             </nav>
         </div>
     </header>
@@ -38,12 +38,15 @@
 
         <div class="container" style="max-width: 860px; padding-top: 1rem;">
 
-            <section class="ticket-section">
+            <section class="ticket-section" style="padding-block: 2rem;">
                 <h2 class="ticket-section-title">@@event.notice@@</h2>
                 <div class="step-card">
                     <p class="step-heading">@@event.ticketText@@</p>
                     <p class="step-body">@@event.ticketNote@@</p>
                 </div>@@event.sales@@
+                <!--edition-only--><!--ended-only--><p class="text-center">
+                    <a href="/guide/" style="color: var(--color-secondary); text-decoration: underline;">2026年の参加の流れを見る</a>
+                </p><!--end-only--><!--end-edition-->
             </section>
         </div><!-- /container -->
     </main>
@@ -66,10 +69,7 @@
                 </div>
                 <div class="footer-section">
                     <h3 class="footer-title">SNS</h3>
-                    <div class="footer-social">
-                        <a href="#" class="footer-social-link">𝕏</a>
-                        <a href="#" class="footer-social-link">📷</a>
-                    </div>
+                    <div class="footer-social"><!--site-social--></div>
                 </div>
             </div>
             <div class="footer-bottom">

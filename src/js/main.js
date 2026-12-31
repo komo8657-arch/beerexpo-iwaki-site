@@ -2,17 +2,15 @@ import { initImageViewer } from './image-viewer.js'
 import { initSales } from './sales-ui.js'
 /**
  * ビア博いわき 公式サイト - メインJavaScript v2.1
- * Vite対応 + 二層ナビ + 新着ニュース + ロゴ動的変更 + SNSリンク
+ * Vite対応 + 二層ナビ + 新着ニュース + ロゴ動的変更
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     initSales();
-    initNav();   // ナビゲーションを動的生成（全ページ共通）
     initAccordion();
     initImageViewer();
     initModal();
     initLogo(); // ロゴの動的切り替え
-    initSNS();  // SNSリンク
 
     // ページ固有の処理
     initNavigationControls();
@@ -38,63 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /**
- * ナビゲーションを全ページ共通で動的生成
-
- * ここを変更するだけで全ページのナビが更新される
- */
-function initNav() {
-    const navList = document.querySelector('.nav-list');
-    if (!navList) return;
-
-    navList.innerHTML = `
-        <!-- ================= PC用メニュー ================= -->
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/about/" class="nav-link">ビア博とは</a>
-            <ul class="dropdown">
-                <li><a href="/about/" class="dropdown-link">ビア博いわきとは</a></li>
-                <li><a href="/guide/" class="dropdown-link">初めての方へ</a></li>
-                <li><a href="/about/outline" class="dropdown-link">開催概要</a></li>
-            </ul>
-        </li>
-        <li class="nav-item only-pc">
-            <a href="/ticket/" class="nav-link">チケットについて</a>
-        </li>
-        <li class="nav-item only-pc">
-            <a href="/timetable/" class="nav-link">タイムテーブル</a>
-        </li>
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/exhibitors.html" class="nav-link">出店情報</a>
-            <ul class="dropdown">
-                <li><a href="/exhibitors/breweries" class="dropdown-link">ブルワリー</a></li>
-                <li><a href="/exhibitors/foods" class="dropdown-link">フード</a></li>
-                <li><a href="/exhibitors/drinks" class="dropdown-link">ドリンク</a></li>
-            </ul>
-        </li>
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/access/" class="nav-link">アクセス</a>
-            <ul class="dropdown">
-                <li><a href="/access/" class="dropdown-link">地図・アクセス方法</a></li>
-                <li><a href="/access/parking" class="dropdown-link">近隣の駐車場</a></li>
-            </ul>
-        </li>
-        <li class="nav-item only-pc">
-            <a href="/news/" class="nav-link">ニュース</a>
-        </li>
-        <li class="nav-item has-dropdown only-pc">
-            <a href="/guide/" class="nav-link">ご利用ガイド</a>
-            <ul class="dropdown">
-                <li><a href="/contact/" data-contact class="dropdown-link">お問い合わせ</a></li>
-                <li><a href="/guide/faq" class="dropdown-link">よくある質問</a></li>
-            </ul>
-        </li>
-
-    `;
-    const contact = document.querySelector("meta[name=event-contact]");
-    if (contact) navList.querySelectorAll("[data-contact]").forEach(a => a.href = contact.content);
-}
-
-
-/**
  * ロゴ画像の初期化・切り替え
  */
 function initLogo() {
@@ -108,40 +49,6 @@ function initLogo() {
     document.querySelectorAll('.logo').forEach(el => {
         el.innerHTML = `<img src="/assets/img/logo3.png" alt="ビア博いわき" class="logo-img">`;
     });
-}
-
-/**
- * SNSリンクの追加・更新
- */
-function initSNS() {
-    const FACEBOOK_URL = 'https://www.facebook.com/share/1Dox9zMMon/';
-    const INSTAGRAM_URL = 'https://www.instagram.com/beer_expo_iwaki?igsh=a3d5M3U2endramh2';
-
-    // 1. ヘッダーナビゲーションへの追加
-    const navList = document.querySelector('.nav-list');
-    if (navList && !navList.querySelector('.nav-sns')) {
-        const li = document.createElement('li');
-        li.className = 'nav-item nav-sns';
-        li.innerHTML = `
-            <a href="${FACEBOOK_URL}" target="_blank" rel="noopener" class="nav-sns-link" aria-label="Facebook">
-                <span style="font-family: sans-serif; font-weight: bold;">f</span>
-            </a>
-            <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="nav-sns-link" aria-label="Instagram">
-                <span>📷</span>
-            </a>
-        `;
-
-        navList.append(li);
-    }
-
-    // 2. フッターSNSリンクの更新
-    const footerSocial = document.querySelector('.footer-social');
-    if (footerSocial) {
-        footerSocial.innerHTML = `
-            <a href="${FACEBOOK_URL}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">f</a>
-            <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">📷</a>
-        `;
-    }
 }
 
 function initNavigationControls() {
@@ -480,6 +387,10 @@ function renderNewsDetail(container, item) {
         container.textContent = 'ニュースが見つかりません。';
         return;
     }
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical';
+    canonical.href = new URL(newsUrl(item.slug), 'https://beerexpo-iwaki.jp').href;
+    document.head.append(canonical);
     document.title = item.title + ' | ビア博いわき';
     const crumb = document.getElementById('breadcrumb-title');
     if (crumb) crumb.textContent = item.title;
